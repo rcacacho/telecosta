@@ -1,25 +1,22 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package tele.costa.nuevo.api.entity;
 
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import java.io.Serializable;
 import java.util.Date;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
+
 
 /**
  *
@@ -54,75 +51,98 @@ public class Compra implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Basic(optional = false)
     @Column(name = "idcompra", nullable = false)
     private Integer idcompra;
-    @Column(name = "idformapago")
-    private Integer idformapago;
+
     @Column(name = "bienoservicio", length = 100)
     private String bienoservicio;
+
     @Column(name = "nocomprobanteegreso", length = 100)
     private String nocomprobanteegreso;
+
     @Basic(optional = false)
     @Column(name = "fechacompra", nullable = false)
     @Temporal(TemporalType.DATE)
     private Date fechacompra;
+
     @Column(name = "serie", length = 100)
     private String serie;
+
     @Column(name = "nodocumento", length = 200)
     private String nodocumento;
+
     @Basic(optional = false)
     @Column(name = "montocompra", nullable = false)
     private double montocompra;
+
     @Column(name = "descripcion", length = 2000)
     private String descripcion;
+
     @Column(name = "nocheque", length = 100)
     private String nocheque;
+
     @Column(name = "cantidad")
     private Integer cantidad;
+
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Column(name = "total", precision = 22)
     private Double total;
+
     @Column(name = "observacion", length = 2000)
     private String observacion;
+
     @Basic(optional = false)
     @Column(name = "fechacreacion", nullable = false)
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechacreacion;
+
     @Basic(optional = false)
     @Column(name = "usuariocreacion", nullable = false, length = 50)
     private String usuariocreacion;
+
     @Column(name = "fechamodificacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechamodificacion;
+
     @Column(name = "usuariomodificacion", length = 50)
     private String usuariomodificacion;
+
     @Column(name = "usuarioeliminacion", length = 50)
     private String usuarioeliminacion;
+
     @Column(name = "fechaeliminacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaeliminacion;
+
     @Basic(optional = false)
     @Column(name = "activo", nullable = false)
-    private int activo;
+    private boolean activo;
+
     @JoinColumn(name = "idproveedor", referencedColumnName = "idproveedor", nullable = false)
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Proveedor idproveedor;
+
     @JoinColumn(name = "idtipocompra", referencedColumnName = "idtipocompra", nullable = false)
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Tipocompra idtipocompra;
+
     @JoinColumn(name = "idtipodocumentocompra", referencedColumnName = "idtipodocumentocompra", nullable = false)
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Tipodocumentocompra idtipodocumentocompra;
 
+    @JoinColumn(name = "idformapago", referencedColumnName = "idformapago")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Formapago idformapago;
+
     public Compra() {
+        
     }
 
     public Compra(Integer idcompra) {
         this.idcompra = idcompra;
     }
 
-    public Compra(Integer idcompra, Date fechacompra, double montocompra, Date fechacreacion, String usuariocreacion, int activo) {
+    public Compra(Integer idcompra, Date fechacompra, double montocompra, Date fechacreacion, String usuariocreacion, boolean activo) {
         this.idcompra = idcompra;
         this.fechacompra = fechacompra;
         this.montocompra = montocompra;
@@ -139,11 +159,11 @@ public class Compra implements Serializable {
         this.idcompra = idcompra;
     }
 
-    public Integer getIdformapago() {
+    public Formapago getIdformapago() {
         return idformapago;
     }
 
-    public void setIdformapago(Integer idformapago) {
+    public void setIdformapago(Formapago idformapago) {
         this.idformapago = idformapago;
     }
 
@@ -283,11 +303,11 @@ public class Compra implements Serializable {
         this.fechaeliminacion = fechaeliminacion;
     }
 
-    public int getActivo() {
+    public boolean getActivo() {
         return activo;
     }
 
-    public void setActivo(int activo) {
+    public void setActivo(boolean activo) {
         this.activo = activo;
     }
 
@@ -339,5 +359,5 @@ public class Compra implements Serializable {
     public String toString() {
         return "tele.costa.nuevo.api.entity.Compra[ idcompra=" + idcompra + " ]";
     }
-    
+
 }

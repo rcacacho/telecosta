@@ -1,26 +1,23 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package tele.costa.nuevo.api.entity;
 
+import jakarta.persistence.Basic;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
-import javax.persistence.Basic;
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
+
 
 /**
  *
@@ -43,29 +40,36 @@ public class Tipodocumentocompra implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Basic(optional = false)
     @Column(name = "idtipodocumentocompra", nullable = false)
     private Integer idtipodocumentocompra;
+    
     @Basic(optional = false)
     @Column(name = "documento", nullable = false, length = 500)
     private String documento;
+    
     @Column(name = "descripcion", length = 500)
     private String descripcion;
+    
     @Basic(optional = false)
     @Column(name = "fechacreacion", nullable = false)
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechacreacion;
+    
     @Basic(optional = false)
     @Column(name = "usuariocreacion", nullable = false, length = 50)
     private String usuariocreacion;
+    
     @Column(name = "fechamodificacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechamodificacion;
+    
     @Column(name = "usuariomodificacion", length = 50)
     private String usuariomodificacion;
+    
     @Basic(optional = false)
     @Column(name = "activo", nullable = false)
-    private int activo;
+    private boolean activo;
+    
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idtipodocumentocompra", fetch = FetchType.LAZY)
     private List<Compra> compraList;
 
@@ -76,7 +80,7 @@ public class Tipodocumentocompra implements Serializable {
         this.idtipodocumentocompra = idtipodocumentocompra;
     }
 
-    public Tipodocumentocompra(Integer idtipodocumentocompra, String documento, Date fechacreacion, String usuariocreacion, int activo) {
+    public Tipodocumentocompra(Integer idtipodocumentocompra, String documento, Date fechacreacion, String usuariocreacion, boolean activo) {
         this.idtipodocumentocompra = idtipodocumentocompra;
         this.documento = documento;
         this.fechacreacion = fechacreacion;
@@ -140,11 +144,11 @@ public class Tipodocumentocompra implements Serializable {
         this.usuariomodificacion = usuariomodificacion;
     }
 
-    public int getActivo() {
+    public boolean getActivo() {
         return activo;
     }
 
-    public void setActivo(int activo) {
+    public void setActivo(boolean activo) {
         this.activo = activo;
     }
 

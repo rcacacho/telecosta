@@ -1,201 +1,276 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
-                xmlns:ui="http://java.sun.com/jsf/facelets"                
+                xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:f="http://java.sun.com/jsf/core"
-                xmlns:h="http://java.sun.com/jsf/html"    
+                xmlns:h="http://java.sun.com/jsf/html"
                 xmlns:p="http://primefaces.org/ui"
                 template="/templates/template.xhtml">
 
     <ui:define name="pageTitle">
-        Consulta de Compras
+        <h3> Consulta de Compras </h3>
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="compras-lista.css"/>
 
         <h:form id="frm_content">
-            <div align="center">
-                <ui:define name="pageTitle">
-                    <h1 style="margin: 0 0 0 0;">Consulta de Compras</h1>            
-                </ui:define>
+            <main class="compras-page">
+                <header class="compras-heading">
+                    <div>
+                        <span class="compras-eyebrow">GESTIÓN DE COMPRAS</span>
+                        <p>Busca, revisa y administra las compras registradas.</p>
+                    </div>
+                    <div class="compras-heading-icon" aria-hidden="true">
+                        <i class="pi pi-shopping-bag"></i>
+                    </div>
+                </header>
 
-                <p:panelGrid columns="2"  styleClass="no-border" style="margin-top: 10px;">
-                    <p:outputLabel value="Fecha Inicio:"  styleClass="field-label" style="font-weight: bold;"  />
-                    <p:outputLabel value="Fecha Fin:"  styleClass="field-label" style="font-weight: bold;"  />
+                <section class="compras-filter-card" aria-label="Filtros de búsqueda">
+                    <div class="compras-section-heading">
+                        <div>
+                            <h2>Filtros</h2>
+                            <span>Elige uno o más criterios para consultar.</span>
+                        </div>
+                        <i class="pi pi-sliders-h" aria-hidden="true"></i>
+                    </div>
 
-                    <p:calendar id="cal_fechaInicio" placeholder="(elige una fecha)" locale="es" timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                value="#{listaCompraMB.fechaInicio}" navigator="true">  
-                    </p:calendar>
+                    <div class="compras-filters">
+                        <div class="compras-field">
+                            <p:outputLabel for="cal_fechaInicio" value="Fecha de inicio"/>
+                            <p:datePicker id="cal_fechaInicio"
+                                          value="#{listaCompraMB.fechaInicio}"
+                                          locale="es"
+                                          pattern="dd/MM/yyyy"
+                                          placeholder="Selecciona una fecha"
+                                          showIcon="true"
+                                          monthNavigator="true"
+                                          yearNavigator="true"
+                                          yearRange="c-10:c+2"/>
+                        </div>
+                        <div class="compras-field">
+                            <p:outputLabel for="cal_fechaFin" value="Fecha de fin"/>
+                            <p:datePicker id="cal_fechaFin"
+                                          value="#{listaCompraMB.fechaFin}"
+                                          locale="es"
+                                          pattern="dd/MM/yyyy"
+                                          placeholder="Selecciona una fecha"
+                                          showIcon="true"
+                                          monthNavigator="true"
+                                          yearNavigator="true"
+                                          yearRange="c-10:c+2"/>
+                        </div>
+                        <div class="compras-field">
+                            <p:outputLabel for="tipocompra" value="Tipo de compra"/>
+                            <p:selectOneMenu id="tipocompra"
+                                             value="#{listaCompraMB.idTipoCompra}"
+                                             filter="true"
+                                             filterMatchMode="contains">
+                                <f:selectItem itemLabel="Todos los tipos" itemValue="#{null}"
+                                              noSelectionOption="true"/>
+                                <f:selectItems value="#{listaCompraMB.listTipoCompra}"
+                                               var="tip"
+                                               itemLabel="#{tip.tipo}"
+                                               itemValue="#{tip.idtipocompra}"/>
+                            </p:selectOneMenu>
+                        </div>
+                    </div>
 
-                    <p:calendar id="cal_fechaFin" placeholder="(elige una fecha)" locale="es" timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                value="#{listaCompraMB.fechaFin}" navigator="true">  
-                    </p:calendar>
-
-                    <p:outputLabel value="Tipo compra:"  styleClass="field-label" style="font-weight: bold;"  />
-                    <p:outputLabel value=""  styleClass="field-label" style="font-weight: bold;"  />
-
-                    <p:selectOneMenu id="tipocompra" value="#{listaCompraMB.idTipoCompra}" style="width: 70%" 
-                                     converter="entityConverter" filter="true" filterMatchMode="contains">
-                        <p:ajax event="itemSelect"/>
-                        <f:selectItem itemLabel="(selecciona un tipo)" itemValue="" noSelectionOption="true" />
-                        <f:selectItems value="#{listaCompraMB.listTipoCompra}"  var="tip" itemLabel="#{tip.tipo}" itemValue="#{tip.idtipocompra}"/>
-                    </p:selectOneMenu>
-
-                    <p:panelGrid columns="2" styleClass="no-border" style="margin-left: 10px;">
-                        <p:commandButton value="Buscar"  
-                                         action="#{listaCompraMB.buscarCompra()}" 
-                                         class="boton boton-imgtxt-16 b-gris4 icon-buscar"
-                                         style="background-size: 20px 20px !important; float: right;
-                                         background-position: 4px 1px !important;"   
-                                         id="btn_buscar"  icon="ui-icon-search"
-                                         update="frm_content"
-                                         onstart="start();" oncomplete="stop();"/>
-
-                        <p:commandButton value="Limpiar" 
+                    <div class="compras-filter-actions">
+                        <p:commandButton value="Limpiar"
                                          action="#{listaCompraMB.limpiarCampos()}"
-                                         class="boton boton-imgtxt-16 b-gris4 icon-limpiar"
-                                         style="background-size: 20px 20px !important; float: right;
-                                         background-position: 4px 1px !important;"
-                                         update="@form" icon="ui-icon-refresh"
-                                         id="btn_limpiar"  onstart="start();" oncomplete="stop();"/>
-                    </p:panelGrid>
-                </p:panelGrid>
+                                         icon="pi pi-filter-slash"
+                                         styleClass="ui-button-outlined compras-clear-button"
+                                         update="@form"
+                                         id="btn_limpiar"
+                                         onstart="start();"
+                                         oncomplete="stop();"/>
+                        <p:commandButton value="Buscar compras"
+                                         action="#{listaCompraMB.buscarCompra()}"
+                                         icon="pi pi-search"
+                                         styleClass="compras-search-button"
+                                         update="@form"
+                                         id="btn_buscar"
+                                         onstart="start();"
+                                         oncomplete="stop();"/>
+                    </div>
+                </section>
 
-                <br/>
+                <section class="compras-results-card" aria-label="Resultados de compras">
+                    <p:dataTable id="dt_queja"
+                                 var="col"
+                                 value="#{listaCompraMB.listCompra}"
+                                 emptyMessage="No hay compras que coincidan con los filtros."
+                                 editable="true"
+                                 styleClass="compras-table"
+                                 rowIndexVar="rowId"
+                                 rows="10"
+                                 paginator="#{listaCompraMB.listCompra.size() > 5}"
+                                 paginatorPosition="bottom"
+                                 rowsPerPageTemplate="10,20,50"
+                                 currentPageReportTemplate="{startRecord}-{endRecord} de {totalRecords}"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}">
 
-                <p:dataTable id="dt_queja" var="col" value="#{listaCompraMB.listCompra}"
-                             emptyMessage="No hay compras registradas" editable="true"
-                             styleClass="tabla-mp" style="width: 95%" rowIndexVar="rowId"
-                             rows="10" paginator="#{listaCompraMB.listCompra.size()>5}"  paginatorPosition="bottom">
+                        <f:facet name="header">
+                            <div class="compras-table-heading">
+                                <div>
+                                    <h2>Compras registradas</h2>
+                                    <span>Detalle de los documentos y montos.</span>
+                                </div>
+                                <span class="compras-count">
+                                    <i class="pi pi-list" aria-hidden="true"></i>
+                                    #{listaCompraMB.listCompra.size()} registros
+                                </span>
+                            </div>
+                        </f:facet>
 
-                    <p:ajax event="rowEdit" listener="#{listaCompraMB.onRowEdit}" update="dt_queja" />
+                        <p:ajax event="rowEdit" listener="#{listaCompraMB.onRowEdit}" update="dt_queja"/>
 
-                    <p:column headerText="No." style="width: 5%;">
-                        #{rowId+1}
-                    </p:column>
+                        <p:column headerText="No." styleClass="compras-number-column">
+                            #{rowId + 1}
+                        </p:column>
 
-                    <p:column headerText="Tipo Compra" width="25%" >
-                        <p:cellEditor>
-                            <f:facet name="output">
-                                <p:outputLabel value="#{col.idtipocompra.tipo}"/>
-                            </f:facet>
-                            <f:facet name="input">
-                                <p:selectOneMenu id="tipocompra" value="#{col.idtipocompra}" style="width: 70%" 
-                                                 converter="entityConverter" filter="true" filterMatchMode="contains"
-                                                 required="true" requiredMessage="Debes selecciona un tipo" >
-                                    <p:ajax event="itemSelect"/>
-                                    <f:selectItem itemLabel="(selecciona un tipo)" itemValue="" noSelectionOption="true" />
-                                    <f:selectItems value="#{listaCompraMB.listTipoCompra}"  var="tip" itemLabel="#{tip.tipo}" itemValue="#{tip}"/>
-                                </p:selectOneMenu>
-                            </f:facet>
-                        </p:cellEditor>
-                    </p:column>
+                        <p:column headerText="Tipo de compra" sortBy="#{col.idtipocompra.tipo}">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:outputText value="#{col.idtipocompra.tipo}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <p:selectOneMenu id="tipoCompraEdit"
+                                                     value="#{col.idtipocompra}"
+                                                     converter="entityConverter"
+                                                     filter="true"
+                                                     filterMatchMode="contains"
+                                                     required="true"
+                                                     requiredMessage="Debes seleccionar un tipo.">
+                                        <f:selectItems value="#{listaCompraMB.listTipoCompra}"
+                                                       var="tip"
+                                                       itemLabel="#{tip.tipo}"
+                                                       itemValue="#{tip}"/>
+                                    </p:selectOneMenu>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                    <p:column headerText="Tipo Documento" width="25%" >
-                        <p:cellEditor>
-                            <f:facet name="output">
-                                <p:outputLabel value="#{col.idtipodocumentocompra.documento}"/>
-                            </f:facet>
-                            <f:facet name="input">
-                                <p:selectOneMenu id="docu" value="#{col.idtipodocumentocompra}" style="width: 50%" 
-                                                 converter="entityConverter" filter="true" filterMatchMode="contains"
-                                                 required="true" requiredMessage="Debes selecciona un tipo documento" >
-                                    <p:ajax event="itemSelect"/>
-                                    <f:selectItem itemLabel="(selecciona un tipo)" itemValue="" noSelectionOption="true" />
-                                    <f:selectItems value="#{listaCompraMB.listTipoDocumento}"  var="tip" itemLabel="#{tip.documento}" itemValue="#{tip}"/>
-                                </p:selectOneMenu>
-                            </f:facet>
-                        </p:cellEditor>
-                    </p:column>
+                        <p:column headerText="Documento" sortBy="#{col.idtipodocumentocompra.documento}">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:outputText value="#{col.idtipodocumentocompra.documento}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <p:selectOneMenu id="docu"
+                                                     value="#{col.idtipodocumentocompra}"
+                                                     converter="entityConverter"
+                                                     filter="true"
+                                                     filterMatchMode="contains"
+                                                     required="true"
+                                                     requiredMessage="Debes seleccionar un tipo de documento.">
+                                        <f:selectItems value="#{listaCompraMB.listTipoDocumento}"
+                                                       var="tip"
+                                                       itemLabel="#{tip.documento}"
+                                                       itemValue="#{tip}"/>
+                                    </p:selectOneMenu>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                    <p:column headerText="Proveedor" width="25%" >
-                        <p:cellEditor>
-                            <f:facet name="output">
-                                <p:outputLabel value="#{col.idproveedor.nombre}"/>
-                            </f:facet>
-                            <f:facet name="input">
-                                <p:selectOneMenu id="prov" value="#{col.idproveedor}" style="width: 50%" 
-                                                 converter="entityConverter" filter="true" filterMatchMode="contains"
-                                                 required="true" requiredMessage="Debes selecciona un proveedor" >
-                                    <p:ajax event="itemSelect"/>
-                                    <f:selectItem itemLabel="(selecciona un proveedor)" itemValue="" noSelectionOption="true" />
-                                    <f:selectItems value="#{listaCompraMB.listProveedor}"  var="prove" itemLabel="#{prove.nombre}" itemValue="#{prove}"/>
-                                </p:selectOneMenu>
-                            </f:facet>
-                        </p:cellEditor>
-                    </p:column>
+                        <p:column headerText="Proveedor" sortBy="#{col.idproveedor.nombre}">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:outputText value="#{col.idproveedor.nombre}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <p:selectOneMenu id="prov"
+                                                     value="#{col.idproveedor}"
+                                                     converter="entityConverter"
+                                                     filter="true"
+                                                     filterMatchMode="contains"
+                                                     required="true"
+                                                     requiredMessage="Debes seleccionar un proveedor.">
+                                        <f:selectItems value="#{listaCompraMB.listProveedor}"
+                                                       var="prove"
+                                                       itemLabel="#{prove.nombre}"
+                                                       itemValue="#{prove}"/>
+                                    </p:selectOneMenu>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                    <p:column headerText="Descripción" width="23%" >
-                        <p:cellEditor>
-                            <f:facet name="output">
-                                <p:outputLabel value="#{col.descripcion}"/>
-                            </f:facet>
-                            <f:facet name="input">
-                                <p:inputText value="#{col.descripcion}" size="22" >
-                                    <p:ajax event="blur" process="@this"/>
-                                </p:inputText> 
-                            </f:facet>
-                        </p:cellEditor>
-                    </p:column>
+                        <p:column headerText="Descripción" sortBy="#{col.descripcion}">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:outputText value="#{col.descripcion}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <p:inputText value="#{col.descripcion}" maxlength="255"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                    <p:column headerText="No Documento" width="24%" >
-                        <p:outputLabel value="#{col.nodocumento}"/>
-                    </p:column>
+                        <p:column headerText="No. documento" sortBy="#{col.nodocumento}">
+                            <h:outputText value="#{col.nodocumento}"/>
+                        </p:column>
 
-                    <p:column headerText="Fecha compra" width="22%" >
-                        <p:outputLabel value="#{col.fechacompra}">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
+                        <p:column headerText="Fecha" sortBy="#{col.fechacompra}">
+                            <h:outputText value="#{col.fechacompra}">
+                                <f:convertDateTime pattern="dd/MM/yyyy" timeZone="America/Guatemala"/>
+                            </h:outputText>
+                        </p:column>
 
-                    <p:column headerText="Monto compra" width="15%" >
-                        <p:cellEditor>
-                            <f:facet name="output">
-                                <p:outputLabel value="#{col.montocompra}"/>
-                            </f:facet>
-                            <f:facet name="input">
-                                <p:inputText value="#{col.montocompra}" size="14" >
-                                    <p:ajax event="blur" process="@this"/>
-                                </p:inputText> 
-                            </f:facet>
-                        </p:cellEditor>
-                    </p:column>
+                        <p:column headerText="Monto" sortBy="#{col.montocompra}" styleClass="compras-amount-column">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:outputText value="#{col.montocompra}">
+                                        <f:convertNumber type="currency" currencySymbol="Q " locale="es_GT"/>
+                                    </h:outputText>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <p:inputText value="#{col.montocompra}" inputmode="decimal"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                    <p:column headerText="Forma Pago" width="21%" >
-                        <p:cellEditor>
-                            <f:facet name="output">
-                                <p:outputLabel value="#{col.idformapago.forma}"/>
-                            </f:facet>
-                            <f:facet name="input">
-                                <p:selectOneMenu id="tipo" value="#{col.idformapago}"  style="width:50%;" 
-                                                 converter="entityConverter" filter="true" filterMatchMode="contains">
-                                    <p:ajax event="itemSelect"/>
-                                    <f:selectItem itemLabel="(selecciona una tipo de pago)" itemValue="" noSelectionOption="true" />
-                                    <f:selectItems value="#{listaCompraMB.listFormaPago}"  var="mun" itemLabel="#{mun.forma}" itemValue="#{mun}"/>
-                                </p:selectOneMenu>
-                            </f:facet>
-                        </p:cellEditor>
-                    </p:column>
+                        <p:column headerText="Forma de pago" sortBy="#{col.idformapago.forma}">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:outputText value="#{col.idformapago.forma}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <p:selectOneMenu id="formaPago"
+                                                     value="#{col.idformapago}"
+                                                     converter="entityConverter"
+                                                     filter="true"
+                                                     filterMatchMode="contains">
+                                        <f:selectItems value="#{listaCompraMB.listFormaPago}"
+                                                       var="forma"
+                                                       itemLabel="#{forma.forma}"
+                                                       itemValue="#{forma}"/>
+                                    </p:selectOneMenu>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                    <p:column width="20%" exportable="false" >
-                        <p:commandButton value="Eliminar" 
-                                         style="float:left!important; margin-left:7.5% !important;" process="@this" 
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-closethick"
-                                         onstart="return confirm('¿Confirmas eliminar la compra?');" rendered="#{listaCompraMB.obtenerRoot()}"
-                                         action="#{listaCompraMB.eliminarCompra(col.idcompra)}" update="@form"/>
-                    </p:column>
-
-                    <p:column headerText="Editar" width="8%">
-                        <p:rowEditor />
-                    </p:column>
-
-                    <p:column width="15%" exportable="false" >
-                        <h:commandLink action="#{listaCompraMB.detalle(col.idcompra)}" style="text-decoration: none;">
-                            <h:graphicImage library="images" name="consulta.png"   style="float: right !important;" width="20px;" title="Detalle"/>
-                        </h:commandLink>
-                    </p:column>
-                </p:dataTable>
-            </div>
+                        <p:column headerText="Acciones" exportable="false" styleClass="compras-actions-column">
+                            <p:commandButton icon="pi pi-trash"
+                                             title="Eliminar compra"
+                                             ariaLabel="Eliminar compra"
+                                             styleClass="ui-button-danger ui-button-text-only compras-icon-button"
+                                             process="@this"
+                                             rendered="#{listaCompraMB.obtenerRoot()}"
+                                             onstart="return confirm('¿Confirmas eliminar la compra?');"
+                                             action="#{listaCompraMB.eliminarCompra(col.idcompra)}"
+                                             update="@form"/>
+                            <p:rowEditor editTitle="Editar" cancelTitle="Cancelar" saveTitle="Guardar"/>
+                            <p:commandButton icon="pi pi-eye"
+                                             title="Ver detalle"
+                                             ariaLabel="Ver detalle"
+                                             styleClass="ui-button-text-only compras-icon-button"
+                                             action="#{listaCompraMB.detalle(col.idcompra)}"
+                                             ajax="false"/>
+                        </p:column>
+                    </p:dataTable>
+                </section>
+            </main>
         </h:form>
     </ui:define>
 </ui:composition>

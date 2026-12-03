@@ -6,7 +6,7 @@
                 xmlns:p="http://primefaces.org/ui">
 
     <h:form id="frm_menu">
-        <p:menubar autoDisplay="false" style="width: 100%; font-size: small;">
+        <p:menubar autoDisplay="false" style="width: 100%; font-size: small; margin-top: -3px;">
 
             <p:submenu label="Clientes" icon="pi pi-users" rendered="#{loginMB.validarRol().equals('cobros') || loginMB.validarRoot()}">
                 <p:menuitem value="Lista" outcome="/clientes/lista.xhtml"/>

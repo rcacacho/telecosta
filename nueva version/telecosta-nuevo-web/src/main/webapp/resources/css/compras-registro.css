@@ -1,0 +1,255 @@
+#content:has(.compra-registration-page) {
+    box-sizing: border-box;
+    padding: 1.5rem 0 170px;
+    width: min(96vw, 1200px);
+}
+
+.compra-registration-page {
+    --registro-ink: #172b4d;
+    --registro-muted: #64748b;
+    --registro-border: #e2e8f0;
+    --registro-accent: #087e8b;
+    color: var(--registro-ink);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.compra-registration-heading {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.compra-registration-eyebrow {
+    color: var(--registro-accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.compra-registration-heading h1 {
+    color: var(--registro-ink);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    margin: .35rem 0;
+}
+
+.compra-registration-heading p {
+    color: var(--registro-muted);
+    margin: 0;
+}
+
+.compra-registration-heading-icon {
+    align-items: center;
+    background: #e8f5f6;
+    border-radius: 1rem;
+    color: var(--registro-accent);
+    display: flex;
+    font-size: 1.5rem;
+    height: 3.5rem;
+    justify-content: center;
+    width: 3.5rem;
+}
+
+.compra-registration-card {
+    background: #ffffff;
+    border: 1px solid var(--registro-border);
+    border-radius: .9rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .05);
+    padding: 1.35rem;
+}
+
+.compra-registration-section-heading {
+    align-items: center;
+    border-bottom: 1px solid #eef2f6;
+    display: flex;
+    gap: .8rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 1rem;
+}
+
+.compra-registration-section-heading > .pi {
+    align-items: center;
+    background: #e8f5f6;
+    border-radius: .7rem;
+    color: var(--registro-accent);
+    display: inline-flex;
+    flex: 0 0 2.5rem;
+    font-size: 1.05rem;
+    height: 2.5rem;
+    justify-content: center;
+}
+
+.compra-registration-section-heading h2 {
+    color: var(--registro-ink);
+    font-size: 1.05rem;
+    margin: 0 0 .25rem;
+}
+
+.compra-registration-section-heading p {
+    color: var(--registro-muted);
+    font-size: .85rem;
+    margin: 0;
+}
+
+.compra-registration-grid {
+    display: grid;
+    gap: 1rem 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.compra-registration-field {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    min-width: 0;
+}
+
+.compra-registration-field > label {
+    color: #334155;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.compra-registration-page .ui-inputfield,
+.compra-registration-page .ui-selectonemenu {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.compra-registration-field .ui-selectonemenu {
+    align-items: center;
+    display: inline-flex;
+}
+
+.compra-registration-field .ui-datepicker {
+    display: flex;
+    width: 100%;
+}
+
+.compra-registration-field .ui-datepicker input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+.compra-registration-provider {
+    align-items: stretch;
+    display: flex;
+    gap: .5rem;
+    min-width: 0;
+    width: 100%;
+}
+
+.compra-registration-provider .ui-selectonemenu {
+    box-sizing: border-box;
+    flex: 0 0 calc(100% - 3.25rem);
+    max-width: calc(100% - 3.25rem);
+    min-width: 0;
+    width: calc(100% - 3.25rem) !important;
+}
+
+.compra-registration-add {
+    box-sizing: border-box;
+    flex: 0 0 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    justify-content: center;
+    padding: 0 !important;
+    width: 2.75rem;
+}
+
+.compra-registration-payment-grid {
+    display: grid;
+    gap: 1rem 1.5rem;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.compra-registration-description {
+    grid-column: 1 / -1;
+}
+
+.compra-registration-field textarea.ui-inputfield {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.compra-registration-counter {
+    color: var(--registro-muted);
+    font-size: .78rem;
+    text-align: right;
+}
+
+.compra-registration-actions,
+.compra-provider-actions {
+    border-top: 1px solid #eef2f6;
+    display: flex;
+    gap: .65rem;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+}
+
+.compra-registration-actions .ui-button,
+.compra-provider-actions .ui-button {
+    border-radius: .55rem;
+    font-weight: 600;
+    min-height: 2.6rem;
+}
+
+.compra-registration-save {
+    background: var(--registro-accent) !important;
+    border-color: var(--registro-accent) !important;
+}
+
+.compra-registration-cancel {
+    color: #475569 !important;
+}
+
+.compra-provider-dialog {
+    max-width: calc(100vw - 2rem);
+}
+
+.compra-provider-form {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (max-width: 760px) {
+    #content:has(.compra-registration-page) {
+        padding: 1rem 0 170px;
+        width: calc(100vw - 1.25rem);
+    }
+
+    .compra-registration-heading {
+        align-items: flex-start;
+    }
+
+    .compra-registration-card {
+        border-radius: .7rem;
+        padding: 1rem;
+    }
+
+    .compra-registration-grid,
+    .compra-registration-payment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .compra-registration-payment-grid,
+    .compra-registration-description {
+        grid-column: auto;
+    }
+
+    .compra-registration-actions,
+    .compra-provider-actions {
+        flex-direction: column-reverse;
+    }
+
+    .compra-registration-actions .ui-button,
+    .compra-provider-actions .ui-button {
+        justify-content: center;
+        width: 100%;
+    }
+}

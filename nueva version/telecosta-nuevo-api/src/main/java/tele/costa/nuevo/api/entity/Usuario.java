@@ -40,50 +40,49 @@ public class Usuario implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Basic(optional = false)
     @Column(name = "idusuario", nullable = false)
     private Integer idusuario;
-    
+
     @Basic(optional = false)
     @Column(name = "nombres", nullable = false, length = 100)
     private String nombres;
-    
+
     @Basic(optional = false)
     @Column(name = "apellidos", nullable = false, length = 100)
     private String apellidos;
-    
+
     @Basic(optional = false)
     @Column(name = "usuario", nullable = false, length = 50)
     private String usuario;
-    
+
     @Basic(optional = false)
     @Column(name = "password", nullable = false, length = 50)
     private String password;
     @Basic(optional = false)
     @Column(name = "root", nullable = false)
     private boolean root;
-    
+
     @Column(name = "fechacreacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechacreacion;
-    
+
     @Column(name = "usuariocreacion", length = 50)
     private String usuariocreacion;
-    
+
     @Column(name = "fechamodificacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechamodificacion;
-    
+
     @Column(name = "usuariomodificacion", length = 50)
     private String usuariomodificacion;
-    
+
     @Basic(optional = false)
     @Column(name = "activo", nullable = false)
     private boolean activo;
-    
+
     @Column(name = "tipousuario", length = 200)
     private String tipousuario;
-    
+
     @Column(name = "idmunicipio")
     private Integer idmunicipio;
 
@@ -232,5 +231,5 @@ public class Usuario implements Serializable {
     public String toString() {
         return "tele.costa.nuevo.api.entity.Usuario[ idusuario=" + idusuario + " ]";
     }
-    
+
 }

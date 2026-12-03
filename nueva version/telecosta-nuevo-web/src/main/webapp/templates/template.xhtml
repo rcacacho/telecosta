@@ -2,9 +2,9 @@
 <!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <ui:composition 
     xmlns="http://www.w3.org/1999/xhtml"
-    xmlns:ui="http://java.sun.com/jsf/facelets"                
+    xmlns:ui="jakarta.faces.facelets"
     template="main-template.xhtml"
-    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:h="jakarta.faces.html"
     xmlns:p="http://primefaces.org/ui">
 
     <ui:define name="titulo">
@@ -25,7 +25,9 @@
         </span>
 
         <h:graphicImage library="images" name="logo.jpeg"  onclick="PF('dlg_acerca_de').show();"  style="float: right; margin-right: 20px;  " width="60px;" title="#{msg.acercaDe}"/>
-        <p:hotkey bind="esc" handler="PF('dlg_acerca_de').hide()" />
+        <h:form id="frm_footer">
+            <p:hotkey bind="esc" handler="PF('dlg_acerca_de').hide()" />
+        </h:form>
         <h:outputScript library="js"  name="calendarLabels_es_GT.js" /> 
         <h:outputStylesheet library="css" name="telecosta.css" />
     </ui:define>

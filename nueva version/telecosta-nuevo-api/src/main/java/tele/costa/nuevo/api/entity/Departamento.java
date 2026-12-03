@@ -1,21 +1,18 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package tele.costa.nuevo.api.entity;
 
+import jakarta.persistence.Basic;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import java.io.Serializable;
 import java.util.List;
-import javax.persistence.Basic;
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
+
 
 /**
  *
@@ -32,15 +29,17 @@ public class Departamento implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
-    @Basic(optional = false)
     @Column(name = "iddepartamento", nullable = false)
     private Integer iddepartamento;
+    
     @Basic(optional = false)
     @Column(name = "nombre", nullable = false, length = 500)
     private String nombre;
+    
     @Basic(optional = false)
     @Column(name = "activo", nullable = false)
-    private int activo;
+    private boolean activo;
+    
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "iddepartamento", fetch = FetchType.LAZY)
     private List<Municipio> municipioList;
 
@@ -51,7 +50,7 @@ public class Departamento implements Serializable {
         this.iddepartamento = iddepartamento;
     }
 
-    public Departamento(Integer iddepartamento, String nombre, int activo) {
+    public Departamento(Integer iddepartamento, String nombre, boolean activo) {
         this.iddepartamento = iddepartamento;
         this.nombre = nombre;
         this.activo = activo;
@@ -73,11 +72,11 @@ public class Departamento implements Serializable {
         this.nombre = nombre;
     }
 
-    public int getActivo() {
+    public boolean getActivo() {
         return activo;
     }
 
-    public void setActivo(int activo) {
+    public void setActivo(boolean activo) {
         this.activo = activo;
     }
 

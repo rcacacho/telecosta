@@ -10,7 +10,7 @@
             <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
             <ui:insert name="titulo">[TITULO AQUI]</ui:insert>
-            <h:outputStylesheet library="css" name="/resources/css/telecosta.css" />
+            <h:outputStylesheet library="css" name="telecosta.css" />
 
             <style>
                 #app-header {
@@ -24,16 +24,46 @@
                     color: #ffffff;
                     box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
                 }
-                .app-header-left { display: flex; align-items: center; gap: .85rem; }
-                .app-header-logo { height: 52px; width: auto; border-radius: 50%; background: #ffffff; padding: 2px; }
-                .app-header-title { display: flex; flex-direction: column; line-height: 1.15; }
-                .app-name { font-size: 1.5rem; font-weight: 700; letter-spacing: .5px; }
-                .app-sub { font-size: .85rem; opacity: .85; }
-                .app-header-right { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+                .app-header-left {
+                    display: flex;
+                    align-items: center;
+                    gap: .85rem;
+                }
+                .app-header-logo {
+                    height: 52px;
+                    width: auto;
+                    border-radius: 50%;
+                    background: #ffffff;
+                    padding: 2px;
+                }
+                .app-header-title {
+                    display: flex;
+                    flex-direction: column;
+                    line-height: 1.15;
+                }
+                .app-name {
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    letter-spacing: .5px;
+                }
+                .app-sub {
+                    font-size: .85rem;
+                    opacity: .85;
+                }
+                .app-header-right {
+                    display: flex;
+                    align-items: center;
+                    gap: .6rem;
+                    flex-wrap: wrap;
+                }
                 .app-user {
-                    display: inline-flex; align-items: center; gap: .4rem;
-                    padding: .35rem .8rem; border-radius: 999px;
-                    background: rgba(255, 255, 255, .15); font-size: .9rem;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: .4rem;
+                    padding: .35rem .8rem;
+                    border-radius: 999px;
+                    background: rgba(255, 255, 255, .15);
+                    font-size: .9rem;
                 }
                 .app-header .ui-button.header-btn,
                 #app-header .ui-button.header-btn {
@@ -45,12 +75,14 @@
                     background: rgba(255, 255, 255, .3) !important;
                 }
                 #app-header .ui-button.header-btn .ui-icon,
-                #app-header .ui-button.header-btn .ui-button-text { color: #ffffff !important; }
+                #app-header .ui-button.header-btn .ui-button-text {
+                    color: #ffffff !important;
+                }
             </style>
         </h:head>
 
         <h:body id="allThePage">
-            <h:outputStylesheet library="css" name="concesionario.css" />
+            <h:outputStylesheet library="css" name="telecosta.css" />
             <ui:include src="session-timeout.xhtml" />
             <div id="container">
                 <p:growl id="messages"/>
@@ -94,13 +126,13 @@
                         </p:outputPanel>
                     </div>
                 </h:form>
+
                 <div id="content">
                     <ui:include src="./confirmation-dialog.xhtml" />
                     <h:outputScript library="js" name="utils.js" />
                     <h:outputScript library="js" name="calendarLabels_es_GT.js" />
                     <ui:insert name="content">[CONTENIDO AQUI]</ui:insert>
                 </div>
-
                 <div class="clear"></div>
 
                 <div id="bottom">

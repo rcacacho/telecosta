@@ -1,0 +1,186 @@
+#content:has(.compra-detail-page) {
+    box-sizing: border-box;
+    padding: 1.5rem 0 170px;
+    width: min(96vw, 1200px);
+}
+
+.compra-detail-page {
+    --detalle-ink: #172b4d;
+    --detalle-muted: #64748b;
+    --detalle-border: #e2e8f0;
+    --detalle-accent: #087e8b;
+    color: var(--detalle-ink);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.compra-detail-heading {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.compra-detail-eyebrow {
+    color: var(--detalle-accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.compra-detail-heading h1 {
+    color: var(--detalle-ink);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    margin: .35rem 0;
+}
+
+.compra-detail-heading p,
+.compra-detail-section-heading p {
+    color: var(--detalle-muted);
+    margin: 0;
+}
+
+.compra-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.compra-detail-actions .ui-button {
+    border-radius: .55rem;
+    font-weight: 600;
+    min-height: 2.6rem;
+}
+
+.compra-detail-edit {
+    background: var(--detalle-accent) !important;
+    border-color: var(--detalle-accent) !important;
+}
+
+.compra-detail-back {
+    color: #475569 !important;
+}
+
+.compra-detail-card {
+    background: #ffffff;
+    border: 1px solid var(--detalle-border);
+    border-radius: .9rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .05);
+    margin-bottom: 1.25rem;
+    padding: 1.35rem;
+}
+
+.compra-detail-section-heading {
+    align-items: center;
+    border-bottom: 1px solid #eef2f6;
+    display: flex;
+    gap: .8rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+}
+
+.compra-detail-section-icon {
+    align-items: center;
+    background: #e8f5f6;
+    border-radius: .7rem;
+    color: var(--detalle-accent);
+    display: inline-flex;
+    flex: 0 0 2.5rem;
+    font-size: 1.05rem;
+    height: 2.5rem;
+    justify-content: center;
+}
+
+.compra-detail-section-heading h2 {
+    color: var(--detalle-ink);
+    font-size: 1.05rem;
+    margin: 0 0 .25rem;
+}
+
+.compra-detail-section-heading p {
+    font-size: .85rem;
+}
+
+.compra-detail-grid {
+    display: grid;
+    gap: 0 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.compra-detail-field {
+    border-bottom: 1px solid #f1f5f9;
+    min-width: 0;
+    padding: .8rem .1rem;
+}
+
+.compra-detail-label {
+    color: var(--detalle-muted);
+    display: block;
+    font-size: .8rem;
+    font-weight: 600;
+    margin-bottom: .35rem;
+}
+
+.compra-detail-value {
+    color: #243b53;
+    display: block;
+    font-size: .95rem;
+    overflow-wrap: anywhere;
+}
+
+.compra-detail-amount {
+    color: var(--detalle-accent);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.compra-detail-description {
+    grid-column: 1 / -1;
+}
+
+.compra-detail-description-value {
+    min-height: 1.25rem;
+    white-space: pre-wrap;
+}
+
+.compra-detail-audit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+    #content:has(.compra-detail-page) {
+        padding: 1rem 0 170px;
+        width: calc(100vw - 1.25rem);
+    }
+
+    .compra-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .compra-detail-actions,
+    .compra-detail-actions .ui-button {
+        width: 100%;
+    }
+
+    .compra-detail-actions .ui-button {
+        justify-content: center;
+    }
+
+    .compra-detail-card {
+        border-radius: .7rem;
+        padding: 1rem;
+    }
+
+    .compra-detail-grid,
+    .compra-detail-audit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .compra-detail-description {
+        grid-column: auto;
+    }
+}

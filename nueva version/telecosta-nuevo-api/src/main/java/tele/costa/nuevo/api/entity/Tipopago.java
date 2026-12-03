@@ -1,29 +1,27 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package tele.costa.nuevo.api.entity;
 
+import jakarta.persistence.Basic;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
-import javax.persistence.Basic;
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
+
 
 /**
  *
  * @author rcacacho
  */
+
 @Entity
 @Table(name = "tipopago", catalog = "telecosta", schema = "")
 @NamedQueries({
@@ -37,22 +35,26 @@ public class Tipopago implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
-    @Basic(optional = false)
     @Column(name = "idtipopago", nullable = false)
     private Integer idtipopago;
+    
     @Basic(optional = false)
     @Column(name = "pago", nullable = false, length = 50)
     private String pago;
+    
     @Basic(optional = false)
     @Column(name = "fechacreacion", nullable = false)
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechacreacion;
+    
     @Basic(optional = false)
     @Column(name = "usuariocreacion", nullable = false, length = 50)
     private String usuariocreacion;
+    
     @Basic(optional = false)
     @Column(name = "activo", nullable = false)
-    private int activo;
+    private boolean activo;
+    
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idtipopago", fetch = FetchType.LAZY)
     private List<Pago> pagoList;
 
@@ -63,7 +65,7 @@ public class Tipopago implements Serializable {
         this.idtipopago = idtipopago;
     }
 
-    public Tipopago(Integer idtipopago, String pago, Date fechacreacion, String usuariocreacion, int activo) {
+    public Tipopago(Integer idtipopago, String pago, Date fechacreacion, String usuariocreacion, boolean activo) {
         this.idtipopago = idtipopago;
         this.pago = pago;
         this.fechacreacion = fechacreacion;
@@ -103,11 +105,11 @@ public class Tipopago implements Serializable {
         this.usuariocreacion = usuariocreacion;
     }
 
-    public int getActivo() {
+    public boolean getActivo() {
         return activo;
     }
 
-    public void setActivo(int activo) {
+    public void setActivo(boolean activo) {
         this.activo = activo;
     }
 

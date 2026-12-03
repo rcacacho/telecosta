@@ -1,23 +1,20 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package tele.costa.nuevo.api.entity;
 
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import java.io.Serializable;
 import java.util.Date;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
+
 
 /**
  *
@@ -41,42 +38,53 @@ public class Pago implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
-    @Basic(optional = false)
     @Column(name = "idpago", nullable = false)
     private Integer idpago;
+    
     @Basic(optional = false)
     @Column(name = "mes", nullable = false, length = 100)
     private String mes;
+    
     @Basic(optional = false)
     @Column(name = "anio", nullable = false)
-    private int anio;
+    private Integer anio;
+    
     @Basic(optional = false)
     @Column(name = "cantidad", nullable = false)
-    private int cantidad;
+    private Integer cantidad;
+    
     @Basic(optional = false)
     @Column(name = "fechacreacion", nullable = false)
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechacreacion;
+    
     @Column(name = "fechapago")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechapago;
+    
     @Basic(optional = false)
     @Column(name = "usuariocreacion", nullable = false, length = 50)
     private String usuariocreacion;
+    
     @Column(name = "fechamodificacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechamodificacion;
+    
     @Column(name = "usuariomodificacion", length = 50)
     private String usuariomodificacion;
+    
     @Basic(optional = false)
     @Column(name = "activo", nullable = false)
-    private int activo;
+    private boolean activo;
+    
     @JoinColumn(name = "idcliente", referencedColumnName = "idcliente", nullable = false)
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Cliente idcliente;
+    
     @JoinColumn(name = "idconfiguracionpago", referencedColumnName = "idconfiguracionpago", nullable = false)
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Configuracionpago idconfiguracionpago;
+    
     @JoinColumn(name = "idtipopago", referencedColumnName = "idtipopago", nullable = false)
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Tipopago idtipopago;
@@ -88,7 +96,7 @@ public class Pago implements Serializable {
         this.idpago = idpago;
     }
 
-    public Pago(Integer idpago, String mes, int anio, int cantidad, Date fechacreacion, String usuariocreacion, int activo) {
+    public Pago(Integer idpago, String mes, Integer anio, Integer cantidad, Date fechacreacion, String usuariocreacion, boolean activo) {
         this.idpago = idpago;
         this.mes = mes;
         this.anio = anio;
@@ -114,19 +122,19 @@ public class Pago implements Serializable {
         this.mes = mes;
     }
 
-    public int getAnio() {
+    public Integer getAnio() {
         return anio;
     }
 
-    public void setAnio(int anio) {
+    public void setAnio(Integer anio) {
         this.anio = anio;
     }
 
-    public int getCantidad() {
+    public Integer getCantidad() {
         return cantidad;
     }
 
-    public void setCantidad(int cantidad) {
+    public void setCantidad(Integer cantidad) {
         this.cantidad = cantidad;
     }
 
@@ -170,11 +178,11 @@ public class Pago implements Serializable {
         this.usuariomodificacion = usuariomodificacion;
     }
 
-    public int getActivo() {
+    public boolean getActivo() {
         return activo;
     }
 
-    public void setActivo(int activo) {
+    public void setActivo(boolean activo) {
         this.activo = activo;
     }
 
