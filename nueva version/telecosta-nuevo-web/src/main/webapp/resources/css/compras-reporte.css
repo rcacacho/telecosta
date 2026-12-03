@@ -1,0 +1,169 @@
+#content:has(.compra-report-page) {
+    box-sizing: border-box;
+    padding: 1.5rem 0 170px;
+    width: min(96vw, 1100px);
+}
+
+.compra-report-page {
+    --reporte-ink: #172b4d;
+    --reporte-muted: #64748b;
+    --reporte-border: #e2e8f0;
+    --reporte-accent: #087e8b;
+    color: var(--reporte-ink);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.compra-report-heading {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.compra-report-eyebrow {
+    color: var(--reporte-accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.compra-report-heading h1 {
+    color: var(--reporte-ink);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    margin: .35rem 0;
+}
+
+.compra-report-heading p,
+.compra-report-section-heading p {
+    color: var(--reporte-muted);
+    margin: 0;
+}
+
+.compra-report-heading-icon {
+    align-items: center;
+    background: #e8f5f6;
+    border-radius: 1rem;
+    color: var(--reporte-accent);
+    display: flex;
+    font-size: 1.5rem;
+    height: 3.5rem;
+    justify-content: center;
+    width: 3.5rem;
+}
+
+.compra-report-card {
+    background: #ffffff;
+    border: 1px solid var(--reporte-border);
+    border-radius: .9rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .05);
+    padding: 1.35rem;
+}
+
+.compra-report-section-heading {
+    align-items: center;
+    border-bottom: 1px solid #eef2f6;
+    display: flex;
+    gap: .8rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+}
+
+.compra-report-section-heading > .pi {
+    align-items: center;
+    background: #e8f5f6;
+    border-radius: .7rem;
+    color: var(--reporte-accent);
+    display: inline-flex;
+    flex: 0 0 2.5rem;
+    font-size: 1.05rem;
+    height: 2.5rem;
+    justify-content: center;
+}
+
+.compra-report-section-heading h2 {
+    color: var(--reporte-ink);
+    font-size: 1.05rem;
+    margin: 0 0 .25rem;
+}
+
+.compra-report-section-heading p {
+    font-size: .85rem;
+}
+
+.compra-report-filters {
+    display: grid;
+    gap: 1rem 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.compra-report-field {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    min-width: 0;
+}
+
+.compra-report-field > label {
+    color: #334155;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.compra-report-page .ui-datepicker {
+    display: flex;
+    width: 100%;
+}
+
+.compra-report-page .ui-datepicker input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+.compra-report-actions {
+    border-top: 1px solid #eef2f6;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+}
+
+.compra-report-download {
+    background: var(--reporte-accent) !important;
+    border-color: var(--reporte-accent) !important;
+    border-radius: .55rem;
+    font-weight: 600;
+    min-height: 2.6rem;
+}
+
+@media (max-width: 760px) {
+    #content:has(.compra-report-page) {
+        padding: 1rem 0 170px;
+        width: calc(100vw - 1.25rem);
+    }
+
+    .compra-report-heading {
+        align-items: flex-start;
+    }
+
+    .compra-report-card {
+        border-radius: .7rem;
+        padding: 1rem;
+    }
+
+    .compra-report-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .compra-report-actions,
+    .compra-report-actions .ui-button {
+        width: 100%;
+    }
+
+    .compra-report-actions .ui-button {
+        justify-content: center;
+    }
+}

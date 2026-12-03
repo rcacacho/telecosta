@@ -7,6 +7,10 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/templates/template.xhtml">
 
+    <ui:define name="pageTitle">
+        <h3>Registrar compra</h3>
+    </ui:define>
+
     <ui:define name="content">
         <h:outputStylesheet library="css" name="compras-registro.css"/>
 
@@ -16,8 +20,7 @@
             <main class="compra-registration-page">
                 <header class="compra-registration-heading">
                     <div>
-                        <span class="compra-registration-eyebrow">GESTIÓN DE COMPRAS</span>
-                        <h1>Registrar compra</h1>
+                        <span class="compra-registration-eyebrow">GESTIÓN DE COMPRAS</span>                        
                         <p>Completa la información del documento para registrar la compra.</p>
                     </div>
                     <span class="compra-registration-heading-icon pi pi-file-plus" aria-hidden="true"></span>
@@ -74,6 +77,7 @@
                             <div class="compra-registration-provider">
                                 <p:selectOneMenu id="prov"
                                                  value="#{registroCompraMB.compra.idproveedor}"
+                                                 style="flex: 0 0 calc(100% - 3.25rem); width: calc(100% - 3.25rem) !important; min-width: 0;"
                                                  converter="entityConverter"
                                                  filter="true"
                                                  filterMatchMode="contains"
@@ -92,6 +96,7 @@
                                                  action="#{registroCompraMB.cargarDialog()}"
                                                  update="dlgProveedor"
                                                  process="@this"
+                                                 style="flex: 0 0 2.75rem; width: 2.75rem; min-width: 2.75rem;"
                                                  styleClass="ui-button-outlined compra-registration-add"/>
                             </div>
                         </div>

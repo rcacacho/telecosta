@@ -14,190 +14,144 @@
     </f:metadata>
 
     <ui:define name="pageTitle">
-        Detalle del cliente
+        <h3>Detalle del cliente</h3>
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="detalle-responsive.css"/>
+
         <h:form id="frm_content">
+            <main class="detalle-page">
+                <header class="detalle-heading">
+                    <div>
+                        <span class="detalle-eyebrow">GESTIÓN DE CLIENTES</span>
+                        <p>Información del servicio, estado y actividad de la cuenta.</p>
+                    </div>
+                    <div class="detalle-actions">
+                        <p:commandButton value="Editar"
+                                         icon="pi pi-pencil"
+                                         action="#{detalleClienteMB.editar()}"
+                                         ajax="false"
+                                         styleClass="detalle-primary"/>
+                        <p:commandButton value="Regresar"
+                                         icon="pi pi-arrow-left"
+                                         action="#{detalleClienteMB.regresar()}"
+                                         ajax="false"
+                                         styleClass="ui-button-outlined detalle-back"/>
+                    </div>
+                </header>
 
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="1. Información del cliente" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                    <td style="width: 50%;vertical-align: bottom;text-align: right!important;font-size: 13px;">
-                        <h:commandLink action="#{detalleClienteMB.editar()}" style="text-decoration: none; ">
-                            <h:graphicImage library="images" name="editar.png"   style="float: right !important;" width="20px;" title="Editar"/>
-                        </h:commandLink>
-                    </td>
-                    <td style="width: 50%;vertical-align: bottom;text-align: right!important;font-size: 13px;">
-                        <h:commandLink action="#{detalleClienteMB.regresar()}" style="text-decoration: none; margin-left: 25px;">
-                            <h:graphicImage library="images" name="regreso.png"   style="float: right !important;" width="20px;" title="Regresar"/>
-                        </h:commandLink>
-                    </td>
-                </tr>
-            </table>
+                <section class="detalle-card" aria-label="Información del cliente">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-user" aria-hidden="true"></span>
+                        <div>
+                            <h2>Información del cliente</h2>
+                            <p>Datos personales, ubicación y estado del servicio.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid detalle-grid-3">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Nombres</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.nombres}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Código</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.codigo}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Teléfono</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.telefono}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Dirección</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.direccion}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Departamento</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.idmunicipio.iddepartamento.nombre}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Municipio</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.idmunicipio.municipio}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Configuración de pago</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.idconfiguracionpago.descripcion} #{detalleClienteMB.cliente.idconfiguracionpago.valor}"
+                                          styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Estado del cliente</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.idestadocliente.descripcion}" styleClass="detalle-value"/>
+                        </div>
+                    </div>
+                </section>
 
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
+                <p:outputPanel layout="block"
+                               rendered="#{detalleClienteMB.cliente.idestadocliente.idestadocliente eq 3}"
+                               styleClass="detalle-card">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-power-off" aria-hidden="true"></span>
+                        <div>
+                            <h2>Información del corte</h2>
+                            <p>Motivo y fecha de suspensión del servicio.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Motivo del corte</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.motivoeliminacion}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha del corte</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.fechaeliminacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                    </div>
+                </p:outputPanel>
 
-            <p:panelGrid  id="pg_info" styleClass="no-border" style="width: 90%; margin-left: 4%;">
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Nombres:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Codigo:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Teléfono:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleClienteMB.cliente.nombres}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleClienteMB.cliente.codigo}" style="font-size: 16px!important;">
-                        </p:outputLabel> 
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleClienteMB.cliente.telefono}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Dirección:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Departamento:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Municipio:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleClienteMB.cliente.direccion}" style="font-size: 16px!important;" >
-                        </p:outputLabel> 
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleClienteMB.cliente.idmunicipio.iddepartamento.nombre}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleClienteMB.cliente.idmunicipio.municipio}" style="font-size: 16px!important;">
-                        </p:outputLabel> 
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Configuración pago:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Estado cliente:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleClienteMB.cliente.idconfiguracionpago.descripcion}" style="font-size: 16px!important;" />
-
-                        <p:outputLabel value="#{detalleClienteMB.cliente.idconfiguracionpago.valor}" style="margin-left:5px; font-size: 16px!important;" />
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleClienteMB.cliente.idestadocliente.descripcion}" style="font-size: 16px!important;" />
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
-
-            <p:panelGrid styleClass="no-border" style="width: 90%; margin-left: 4%;" rendered="#{detalleClienteMB.cliente.idestadocliente.idestadocliente eq 3}" >
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Motivo corte:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Fecha corte:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleClienteMB.cliente.motivoeliminacion}" style="font-size: 16px!important;" />
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleClienteMB.cliente.fechaeliminacion}" style="font-size: 16px!important;" >
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
-
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="2. Información de Registro y Actualización" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                </tr>
-            </table>
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:panelGrid styleClass="no-border" style="width: 90%; margin-left: 4%;" >
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Fecha ingreso sistema:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="Usuario ingreso al sistema:" styleClass="colorTitulo"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Fecha última modificación:" styleClass="colorTitulo"/>
-                    </p:column>    
-                </p:row>
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleClienteMB.cliente.fechacreacion}"  style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detalleClienteMB.cliente.usuariocreacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column style="width:40%">
-                        <p:outputLabel value="#{detalleClienteMB.cliente.fechamodificacion}" style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Usuario modifico:" styleClass="colorTitulo"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Fecha supresión sistema:" styleClass="colorTitulo"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Usuario suspendio sistema:" styleClass="colorTitulo"/>
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="#{detalleClienteMB.cliente.usuariomodificacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detalleClienteMB.cliente.fechaeliminacion}" style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detalleClienteMB.cliente.usuarioeliminacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
+                <section class="detalle-card" aria-label="Registro y actualización">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-history" aria-hidden="true"></span>
+                        <div>
+                            <h2>Registro y actualización</h2>
+                            <p>Historial de creación, modificación y supresión del cliente.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid detalle-grid-3">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de ingreso al sistema</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.fechacreacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Usuario de ingreso</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.usuariocreacion}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de última modificación</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.fechamodificacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Usuario que modificó</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.usuariomodificacion}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de supresión</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.fechaeliminacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Usuario que suspendió el sistema</span>
+                            <h:outputText value="#{detalleClienteMB.cliente.usuarioeliminacion}" styleClass="detalle-value"/>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </h:form>
     </ui:define>
 </ui:composition>

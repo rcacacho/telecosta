@@ -12,9 +12,10 @@
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="listas-responsive.css"/>
 
         <h:form id="frm_content">
-            <div align="center">
+            <div align="center" class="lista-modern">
                 <ui:define name="pageTitle">
                     <h1 style="margin: 0 0 0 0;">Consulta de cobros</h1>            
                 </ui:define>
@@ -59,32 +60,30 @@
                         <f:selectItems value="#{listaCobrosMB.listClientes}"  var="mun" itemLabel="#{mun.codigo} - #{mun.nombres}" itemValue="#{mun.idcliente}"/>
                     </p:selectOneMenu>
 
-                    <p:panelGrid columns="2"  styleClass="no-border">
-                        <p:calendar id="cal_fechaInicio" placeholder="(elige una fecha)" locale="es" timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                    value="#{listaCobrosMB.fechaInicioBus}" navigator="true">  
-                        </p:calendar>
-                        <p:calendar id="cal_fechaFin" placeholder="(elige una fecha)" locale="es" timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                    value="#{listaCobrosMB.fechaFinBus}" navigator="true">  
-                        </p:calendar>
+                    <p:panelGrid columns="2" styleClass="no-border">
+                        <p:datePicker id="cal_fechaInicio" placeholder="(elige una fecha)" locale="es"
+                                      timeZone="America/Guatemala" pattern="dd/MM/yyyy" showIcon="true"
+                                      monthNavigator="true" yearNavigator="true" yearRange="c-10:c+2"
+                                      value="#{listaCobrosMB.fechaInicioBus}"/>
+                        <p:datePicker id="cal_fechaFin" placeholder="(elige una fecha)" locale="es"
+                                      timeZone="America/Guatemala" pattern="dd/MM/yyyy" showIcon="true"
+                                      monthNavigator="true" yearNavigator="true" yearRange="c-10:c+2"
+                                      value="#{listaCobrosMB.fechaFinBus}"/>
                     </p:panelGrid>
 
                     <p:outputLabel value=""   />
-                    <p:panelGrid columns="2" styleClass="no-border" style="margin-left: 140px;">
+                    <p:panelGrid columns="2" styleClass="no-border">
                         <p:commandButton value="Buscar"  
                                          action="#{listaCobrosMB.buscarPago()}" 
-                                         class="boton boton-imgtxt-16 b-gris4 icon-buscar"
-                                         style="background-size: 20px 20px !important; float: right;
-                                         background-position: 4px 1px !important;"   
-                                         id="btn_buscar" icon="ui-icon-search"
+                                         styleClass="lista-search-button"
+                                         id="btn_buscar" icon="pi pi-search"
                                          update="frm_content"
                                          onstart="start();" oncomplete="stop();"/>
 
                         <p:commandButton value="Limpiar" 
                                          action="#{listaCobrosMB.limpiarCampos()}"
-                                         class="boton boton-imgtxt-16 b-gris4 icon-limpiar"
-                                         style="background-size: 20px 20px !important; float: right;
-                                         background-position: 4px 1px !important;"
-                                         update="@form" icon="ui-icon-refresh"
+                                         styleClass="ui-button-outlined lista-clear-button"
+                                         update="@form" icon="pi pi-filter-slash"
                                          id="btn_limpiar"  onstart="start();" oncomplete="stop();"/>
                     </p:panelGrid>
                 </p:panelGrid>

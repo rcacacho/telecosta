@@ -14,84 +14,64 @@
     </f:metadata>
 
     <ui:define name="pageTitle">
-        Detalle del cobro
+        <h3>Detalle del cobro</h3>
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="detalle-responsive.css"/>
+
         <h:form id="frm_content">
+            <main class="detalle-page">
+                <header class="detalle-heading">
+                    <div>
+                        <span class="detalle-eyebrow">GESTIÓN DE COBROS</span>
+                        <p>Consulta la información del cobro y del cliente asociado.</p>
+                    </div>
+                    <div class="detalle-actions">
+                        <p:commandButton value="Regresar"
+                                         icon="pi pi-arrow-left"
+                                         action="#{detalleCobroMB.regresar()}"
+                                         ajax="false"
+                                         styleClass="ui-button-outlined detalle-back"/>
+                    </div>
+                </header>
 
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="1. Información del cobro" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
+                <section class="detalle-card" aria-label="Información del cobro">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-wallet" aria-hidden="true"></span>
+                        <div>
+                            <h2>Información del cobro</h2>
+                            <p>Datos del cliente, fecha, monto y configuración de pago.</p>
+                        </div>
+                    </div>
 
-                    <td style="width: 50%;vertical-align: bottom;text-align: right!important;font-size: 13px;">
-                        <h:commandLink action="#{detalleCobroMB.regresar()}" style="text-decoration: none; margin-left: 25px;">
-                            <h:graphicImage library="images" name="regreso.png"   style="float: right !important;" width="20px;" title="Regresar"/>
-                        </h:commandLink>
-                    </td>
-                </tr>
-            </table>
-
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:panelGrid  id="pg_info" styleClass="no-border" style="width: 90%; margin-left: 4%;">
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Nombres:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Municipio:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCobroMB.cobro.idcliente.nombres}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCobroMB.cobro.idcliente.idmunicipio.municipio}" style="font-size: 16px!important;">
-                        </p:outputLabel> 
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Fecha Cobro:" styleClass="colorTitulo" />
-                    </p:column>
-
-                    <p:column >
-                        <p:outputLabel value="Cantidad:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCobroMB.cobro.fechacreacion}" style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-
-                    <p:column>
-                        <p:outputLabel value="#{detalleCobroMB.cobro.cobro}" style="font-size: 16px!important;" >
-                        </p:outputLabel> 
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Tipo de Pago:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCobroMB.cobro.idcliente.idconfiguracionpago.descripcion} - #{detalleCobroMB.cobro.idcliente.idconfiguracionpago.valor}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
+                    <div class="detalle-grid">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Nombres</span>
+                            <h:outputText value="#{detalleCobroMB.cobro.idcliente.nombres}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Municipio</span>
+                            <h:outputText value="#{detalleCobroMB.cobro.idcliente.idmunicipio.municipio}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de cobro</span>
+                            <h:outputText value="#{detalleCobroMB.cobro.fechacreacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Cantidad</span>
+                            <h:outputText value="#{detalleCobroMB.cobro.cobro}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field detalle-field-wide">
+                            <span class="detalle-label">Tipo de pago</span>
+                            <h:outputText value="#{detalleCobroMB.cobro.idcliente.idconfiguracionpago.descripcion} - #{detalleCobroMB.cobro.idcliente.idconfiguracionpago.valor}"
+                                          styleClass="detalle-value"/>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </h:form>
     </ui:define>
 </ui:composition>

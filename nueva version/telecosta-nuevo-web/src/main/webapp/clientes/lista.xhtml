@@ -12,10 +12,11 @@
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="listas-responsive.css"/>
 
         <h:form id="frm_content" enctype="multipart/form-data"> 
 
-            <div align="center">
+            <div align="center" class="lista-modern">
                 <ui:include src="/clientes/tab-menu.xhtml">
                     <ui:param name="activeIndex" value="0"/>
                 </ui:include>
@@ -52,22 +53,18 @@
                     </p:selectOneMenu>
 
                     <p:outputLabel value=""   />
-                    <p:panelGrid columns="2" styleClass="no-border" style="margin-left: 160px;">
+                    <p:panelGrid columns="2" styleClass="no-border">
                         <p:commandButton value="Buscar"  
                                          action="#{listaClienteMB.buscarCliente()}" 
-                                         class="boton boton-imgtxt-16 b-gris4 icon-buscar"
-                                         style="background-size: 20px 20px !important; float: right;
-                                         background-position: 4px 1px !important;"   
-                                         id="btn_buscar"  icon="ui-icon-search"
+                                         styleClass="lista-search-button"
+                                         id="btn_buscar" icon="pi pi-search"
                                          update="frm_content"
                                          onstart="start();" oncomplete="stop();"/>
 
                         <p:commandButton value="Limpiar" 
                                          action="#{listaClienteMB.limpiarCampos()}"
-                                         class="boton boton-imgtxt-16 b-gris4 icon-limpiar"
-                                         style="background-size: 20px 20px !important; float: right;
-                                         background-position: 4px 1px !important;"
-                                         update="@form"  icon="ui-icon-refresh"
+                                         styleClass="ui-button-outlined lista-clear-button"
+                                         update="@form" icon="pi pi-filter-slash"
                                          id="btn_limpiar"  onstart="start();" oncomplete="stop();"/>
                     </p:panelGrid>
                 </p:panelGrid>
@@ -153,42 +150,40 @@
                     </p:column>
 
                     <p:column width="29%" exportable="false" >
-                        <p:column headerText="Editar" width="8%">
-                            <p:rowEditor />
-                        </p:column>
+                        <p:rowEditor />
 
                         <p:commandButton value="Ticket" 
-                                         style="" process="@this" styleClass="button-16 b-greylight-16" icon="ui-icon-comment"
+                                         process="@this" styleClass="ui-button-outlined lista-action-button" icon="pi pi-comment"
                                          action="#{listaClienteMB.ticketCliente(col.idcliente)}" update="@form"/>
 
                         <p:commandButton value="Suspender" rendered="#{col.idestadocliente.idestadocliente != 3 }" 
-                                         style="margin-top: 3px;" process="@this" onstart="return confirm('¿Confirmas suspender el servicio?');"
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-arrowthick-1-s"
+                                         process="@this" onstart="return confirm('¿Confirmas suspender el servicio?');"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-arrow-down"
                                          action="#{listaClienteMB.suspenderCliente(col)}" update="@form"/>
                         
                           <p:commandButton value="Activar" rendered="#{col.idestadocliente.idestadocliente eq 3 or col.idestadocliente.idestadocliente eq 2 }" 
-                                         style="margin-top: 3px;" process="@this" onstart="return confirm('¿Confirmas activar el servicio?');"
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-arrowthick-1-n"
+                                         process="@this" onstart="return confirm('¿Confirmas activar el servicio?');"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-arrow-up"
                                          action="#{listaClienteMB.activarCliente(col)}" update="@form"/>
 
                         <p:commandButton value="Corte" rendered="#{col.idestadocliente.idestadocliente != 3 }" 
-                                         style="margin-top: 3px;" process="@this" 
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-trash"
+                                         process="@this"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-scissors"
                                          action="#{listaClienteMB.dialogCorte(col)}" update="@form"/>
 
                         <p:commandButton value="Pago" 
-                                         style="margin-top: 3px;" process="@this" 
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-bullet"
+                                         process="@this"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-money-bill"
                                          action="#{listaClienteMB.pagoCliente(col.idcliente)}" update="@form"/>
                         
                          <p:commandButton value="Tv adcional" 
-                                         style="margin-top: 3px;" process="@this" 
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-star"
+                                         process="@this"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-star"
                                          action="#{listaClienteMB.pagoMaterialCliente(col.idcliente)}" update="@form"/>
 
                         <p:commandButton value="Detalle" 
-                                         style="margin-top: 3px;" process="@this" 
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-search"
+                                         process="@this"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-search"
                                          action="#{listaClienteMB.detalleCliente(col.idcliente)}" update="@form"/>
                     </p:column>
                 </p:dataTable>
@@ -223,9 +218,9 @@
                     <h:outputText id="display" style="margin-left: 330px;" /> 
 
                     <p:outputPanel  style="margin-top: 4%; margin-bottom: 20px; margin-right: 6%; margin-left: 34%;  font-size: 14px;"  >
-                        <p:commandButton value="Guardar" action="#{listaClienteMB.corteCliente()}" icon="ui-icon-disk" process="pgCorte"  
+                        <p:commandButton value="Guardar" action="#{listaClienteMB.corteCliente()}" icon="pi pi-save" process="pgCorte"
                                          style=" margin-left: 5px; " onstart="return confirm('¿Confirmas dar corte al servicio?');" update="@form"/>
-                        <p:commandButton value="Cancelar" process="@this" action="#{listaClienteMB.cerrarDialog()}" icon="ui-icon-close" style="margin-left: 12px; " update="@form"/>
+                        <p:commandButton value="Cancelar" process="@this" action="#{listaClienteMB.cerrarDialog()}" icon="pi pi-times" style="margin-left: 12px; " update="@form"/>
                     </p:outputPanel>
                 </p:panelGrid>
             </p:dialog>

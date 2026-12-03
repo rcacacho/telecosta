@@ -14,205 +14,129 @@
     </f:metadata>
 
     <ui:define name="pageTitle">
-        Detalle Compra
+        <h3>Detalle de compra de bodega</h3>
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="detalle-responsive.css"/>
+
         <h:form id="frm_content">
+            <main class="detalle-page">
+                <header class="detalle-heading">
+                    <div>
+                        <span class="detalle-eyebrow">COMPRAS DE BODEGA</span>
+                        <p>Consulta los datos del documento y su historial de registro.</p>
+                    </div>
+                    <div class="detalle-actions">
+                        <p:commandButton value="Regresar"
+                                         icon="pi pi-arrow-left"
+                                         action="#{detalleCompraBodegaMB.regresar()}"
+                                         ajax="false"
+                                         styleClass="ui-button-outlined detalle-back"/>
+                    </div>
+                </header>
 
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="1. Información de la compra" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
+                <section class="detalle-card" aria-label="Información de la compra">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-shopping-bag" aria-hidden="true"></span>
+                        <div>
+                            <h2>Información de la compra</h2>
+                            <p>Datos principales del documento y la adquisición.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Tipo de compra</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.idtipocompra.tipo}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Documento</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.idtipodocumentocompra.documento}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Proveedor</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.idproveedor.nombre}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Bien o servicio</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.bienoservicio}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">No. documento</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.nodocumento}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Serie</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.serie}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">No. comprobante de egreso</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.nocomprobanteegreso}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de compra</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.fechacompra}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Monto</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.montocompra}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Forma de pago</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.idformapago.forma}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field detalle-field-wide">
+                            <span class="detalle-label">Descripción</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.descripcion}"
+                                          styleClass="detalle-value detalle-value-preformatted"/>
+                        </div>
+                    </div>
+                </section>
 
-                    <td style="width: 50%;vertical-align: bottom;text-align: right!important;font-size: 13px;">
-                        <h:commandLink action="#{detalleCompraBodegaMB.regresar()}" style="text-decoration: none; margin-left: 25px;">
-                            <h:graphicImage library="images" name="regreso.png"   style="float: right !important;" width="20px;" title="Regresar"/>
-                        </h:commandLink>
-                    </td>
-                </tr>
-            </table>
-
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:panelGrid  id="pg_info" styleClass="no-border" style="width: 90%; margin-left: 4%;">
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Tipo Compra:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Documento:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.idtipocompra.tipo}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.idtipodocumentocompra.documento}" style="font-size: 16px!important;">
-                        </p:outputLabel> 
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Proveedor:" styleClass="colorTitulo" />
-                    </p:column>
-
-                    <p:column >
-                        <p:outputLabel value="Bien o servicio:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.idproveedor.nombre}" style="font-size: 16px!important;" />
-                    </p:column>
-
-                    <p:column>
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.bienoservicio}" style="font-size: 16px!important;" >
-                        </p:outputLabel> 
-                    </p:column>
-                </p:row>
-
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="No. Documento:" styleClass="colorTitulo" />
-                    </p:column>
-
-                    <p:column >
-                        <p:outputLabel value="Serie:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.nodocumento}" style="font-size: 16px!important;" />
-                    </p:column>
-
-                    <p:column>
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.serie}" style="font-size: 16px!important;" >
-                        </p:outputLabel> 
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="No. Comprobante Egreso:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value=" Fecha Compra:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.nocomprobanteegreso}" style="font-size: 16px!important;" />
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.fechacompra}" style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                </p:row>
-
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Monto:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Forma de pago:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.montocompra}" style="font-size: 16px!important;" />
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.idformapago.forma}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column colspan="3">
-                        <p:outputLabel value="Descripción:" styleClass="colorTitulo" style="font-weight: bold;" />
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column colspan="3">
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.descripcion}" styleClass="colorTitulo" style="font-weight: bold;" />
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
-
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="2. Información de Registro y Actualización" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                </tr>
-            </table>
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:panelGrid styleClass="no-border" style="width: 90%; margin-left: 4%;" >
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Fecha ingreso sistema:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="Usuario ingreso al sistema:" styleClass="colorTitulo"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Fecha última modificación:" styleClass="colorTitulo"/>
-                    </p:column>    
-                </p:row>
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.fechacreacion}"  style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.usuariocreacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column style="width:40%">
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.fechamodificacion}" style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Usuario modifico:" styleClass="colorTitulo"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Fecha supresión sistema:" styleClass="colorTitulo"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Usuario supresión sistema:" styleClass="colorTitulo"/>
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.usuariomodificacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.fechaeliminacion}" style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detalleCompraBodegaMB.compra.usuarioeliminacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
+                <section class="detalle-card" aria-label="Registro y actualización">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-history" aria-hidden="true"></span>
+                        <div>
+                            <h2>Registro y actualización</h2>
+                            <p>Historial de creación, modificación y supresión.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid detalle-grid-3">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de ingreso</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.fechacreacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Usuario de ingreso</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.usuariocreacion}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de última modificación</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.fechamodificacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Usuario que modificó</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.usuariomodificacion}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de supresión</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.fechaeliminacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Usuario que suprimió</span>
+                            <h:outputText value="#{detalleCompraBodegaMB.compra.usuarioeliminacion}" styleClass="detalle-value"/>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </h:form>
     </ui:define>
 </ui:composition>

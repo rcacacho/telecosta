@@ -14,104 +14,92 @@
     </f:metadata>
 
     <ui:define name="pageTitle">
-        Detalle Ticket de Trabajo
+        <h3>Detalle de ticket de trabajo</h3>
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="detalle-responsive.css"/>
+
         <h:form id="frm_content">
+            <main class="detalle-page">
+                <header class="detalle-heading">
+                    <div>
+                        <span class="detalle-eyebrow">ATENCIÓN AL CLIENTE</span>
+                        <p>Información del reporte y de los materiales utilizados.</p>
+                    </div>
+                    <div class="detalle-actions">
+                        <p:commandButton value="Regresar"
+                                         icon="pi pi-arrow-left"
+                                         action="#{detalleAtencionMB.regresar()}"
+                                         ajax="false"
+                                         styleClass="ui-button-outlined detalle-back"/>
+                    </div>
+                </header>
 
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="1. Información del Ticket" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                    <td style="width: 50%;vertical-align: bottom;text-align: right!important;font-size: 13px;">
-                        <h:commandLink action="#{detalleAtencionMB.regresar()}" style="text-decoration: none; margin-left: 25px;">
-                            <h:graphicImage library="images" name="regreso.png"   style="float: right !important;" width="20px;" title="Regresar"/>
-                        </h:commandLink>
-                    </td>
-                </tr>
-            </table>
+                <section class="detalle-card" aria-label="Información del ticket">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-wrench" aria-hidden="true"></span>
+                        <div>
+                            <h2>Información del ticket</h2>
+                            <p>Datos de contacto y descripción del reporte.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid detalle-grid-3">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Nombres</span>
+                            <h:outputText value="#{detalleAtencionMB.atencion.idcliente.nombres}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Dirección</span>
+                            <h:outputText value="#{detalleAtencionMB.atencion.idcliente.direccion}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Teléfono</span>
+                            <h:outputText value="#{detalleAtencionMB.atencion.idcliente.telefono}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Motivo del reporte</span>
+                            <h:outputText value="#{detalleAtencionMB.atencion.motivo}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field detalle-field-wide">
+                            <span class="detalle-label">Referencia</span>
+                            <h:outputText value="#{detalleAtencionMB.atencion.referencia}" styleClass="detalle-value"/>
+                        </div>
+                    </div>
+                </section>
 
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:panelGrid  id="pg_info" styleClass="no-border" style="width: 90%; margin-left: 4%;">
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Nombres:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Dirección:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Teléfono:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleAtencionMB.atencion.idcliente.nombres}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleAtencionMB.atencion.idcliente.direccion}" style="font-size: 16px!important;">
-                        </p:outputLabel> 
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleAtencionMB.atencion.idcliente.telefono}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Motivo del reporte:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Referencia:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleAtencionMB.atencion.motivo}" style="font-size: 16px!important;" >
-                        </p:outputLabel> 
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleAtencionMB.atencion.referencia}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
-
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="2. Información del Material" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                </tr>
-            </table>
-
-            <p:dataTable id="dt_detalleatencion" var="dd" value="#{detalleAtencionMB.listDetalle}"
-                         emptyMessage="No hay detalles de tickets registrados" 
-                         styleClass="tabla-mp" style="width: 95%" rowIndexVar="rowId"
-                         rows="10" paginator="#{detalleAtencionMB.listDetalle.size()>4}"  paginatorPosition="bottom">
-
-                <p:column headerText="No." style="width: 5%;">
-                    #{rowId+1}
-                </p:column>
-
-                <p:column headerText="Material utilizado" width="20%" >
-                    <p:outputLabel value="#{dd.materialutilizado}"/>
-                </p:column>
-
-                <p:column headerText="Material utilizado" width="20%" >
-                    <p:outputLabel value="#{dd.cantidad}"/>
-                </p:column>
-
-                <p:column headerText="observación" width="25%" >
-                    <p:outputLabel value="#{dd.observacion}"/>
-                </p:column>
-            </p:dataTable>
+                <section class="detalle-card" aria-label="Materiales utilizados">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-box" aria-hidden="true"></span>
+                        <div>
+                            <h2>Materiales utilizados</h2>
+                            <p>Material, cantidad y observaciones del trabajo.</p>
+                        </div>
+                    </div>
+                    <p:dataTable id="dt_detalleatencion"
+                                 var="dd"
+                                 value="#{detalleAtencionMB.listDetalle}"
+                                 emptyMessage="No hay detalles de tickets registrados."
+                                 styleClass="detalle-table"
+                                 rowIndexVar="rowId"
+                                 rows="10"
+                                 paginator="#{detalleAtencionMB.listDetalle.size() > 4}"
+                                 paginatorPosition="bottom">
+                        <p:column headerText="No." styleClass="detalle-number-column">
+                            #{rowId + 1}
+                        </p:column>
+                        <p:column headerText="Material utilizado">
+                            <h:outputText value="#{dd.materialutilizado}"/>
+                        </p:column>
+                        <p:column headerText="Cantidad">
+                            <h:outputText value="#{dd.cantidad}"/>
+                        </p:column>
+                        <p:column headerText="Observación">
+                            <h:outputText value="#{dd.observacion}"/>
+                        </p:column>
+                    </p:dataTable>
+                </section>
+            </main>
         </h:form>
     </ui:define>
 </ui:composition>

@@ -17,7 +17,7 @@
     </ui:define>
 
     <ui:define name="content">
-        <h:form id="frm_content">
+        <h:form id="frm_content" styleClass="registration-pf16">
             <p:growl  showDetail="false" showSummary="true"/>
             <div align="center">
 
@@ -160,9 +160,9 @@
                     </p:panelGrid>
 
                     <p:outputPanel  style="margin-top: 4%; margin-bottom: 20px; margin-right: 6%; margin-left: 42%;  font-size: 14px;"  >
-                        <p:commandButton value="Guardar" action="#{registroPagoClienteMB.savePago()}" icon="ui-icon-disk"
+                        <p:commandButton value="Guardar" action="#{registroPagoClienteMB.savePago()}" icon="pi pi-save"
                                          style=" margin-left: 5px; " onstart="return confirm('¿Confirmas guardar al pago?');" update="@form"/>
-                        <p:commandButton value="Cancelar" process="@this" action="#{registroPagoClienteMB.regresar()}" icon="ui-icon-close" style="margin-left: 12px; " update="@form"/>
+                        <p:commandButton value="Cancelar" process="@this" action="#{registroPagoClienteMB.regresar()}" icon="pi pi-times" style="margin-left: 12px; " update="@form"/>
                     </p:outputPanel>
                 </p:panelGrid>
             </div>
@@ -174,8 +174,8 @@
                     <p:outputLabel  value="Este cliente ya cuenta con un pago en este mes y año de valor: #{registroPagoClienteMB.pagoVerificacion.total} ¿Esta seguro de actualizarlo?" style="color: red;" />
                 </p:panelGrid>
                 <p:panelGrid  columns="2" styleClass="no-border" style="width: 50%;"  >
-                    <p:commandButton value="Si" action="#{registroPagoClienteMB.actualizarPago()}" icon="ui-icon-disk" process="@this"  style=" margin-left: 5px; "  update="@form"/>
-                    <p:commandButton value="No"  process="@this" action="#{registroPagoClienteMB.cerrarDialog()}" icon="ui-icon-close" style="margin-left: 12px; " update="@form"/>
+                    <p:commandButton value="Si" action="#{registroPagoClienteMB.actualizarPago()}" icon="pi pi-save" process="@this"  style=" margin-left: 5px; "  update="@form"/>
+                    <p:commandButton value="No"  process="@this" action="#{registroPagoClienteMB.cerrarDialog()}" icon="pi pi-times" style="margin-left: 12px; " update="@form"/>
                 </p:panelGrid>    
             </p:dialog>
         </h:form>

@@ -13,7 +13,7 @@
 
     <ui:define name="content">
         <h:form id="frm_content">
-            <div align="center">
+            <div class="report-pf16" align="center">
                 <ui:define name="pageTitle">
                     <h1 style="margin: 0 0 0 0;">Reporte</h1>            
                 </ui:define>
@@ -52,13 +52,13 @@
                                     </p:calendar>
 
                                     <p:commandButton value="PDF" style="float: left;"
-                                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                                     styleClass="report-action" icon="pi pi-print"
                                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                                      immediate="true" process="@this" update="@form" ajax="false">
                                         <p:fileDownload value="#{reportePagoMB.generarPdfPago()}"/>
                                     </p:commandButton>
                                     <p:commandButton value="Excel" style="float: left;"
-                                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                                     styleClass="report-action" icon="pi pi-print"
                                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                                      immediate="true" process="@this" update="@form" ajax="false">
                                         <p:fileDownload value="#{reportePagoMB.imprimirExcelPagos()}"/>
@@ -67,7 +67,7 @@
 
                                 <h4 style="margin-right: 190px;">2. Reporte de pagos por usuario</h4>
                                 <hr class="hr-mp" style="margin-bottom: 5px!important;"/>
-                                <p:panelGrid columns="5"  styleClass="no-border" style="margin-top: 10px;">
+                                <p:panelGrid columns="3"  styleClass="no-border" style="margin-top: 10px;">
                                     <p:outputLabel value="Fecha Inicio:"  styleClass="field-label"  />
                                     <p:outputLabel value="Fecha Fin:"  styleClass="field-label"  />
                                     <p:outputLabel value="Usuario:"  styleClass="field-label"  />
@@ -92,13 +92,13 @@
                                     </p:selectOneMenu>
 
                                     <p:commandButton value="PDF" style="float: left;"
-                                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                                     styleClass="report-action" icon="pi pi-print"
                                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                                      immediate="true" process="@this" update="@form" ajax="false">
                                         <p:fileDownload value="#{reportePagoMB.generarPdfPagoUsuario()}"/>
                                     </p:commandButton>
                                     <p:commandButton value="Excel" style="float: left;"
-                                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                                     styleClass="report-action" icon="pi pi-print"
                                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                                      immediate="true" process="@this" update="@form" ajax="false">
                                         <p:fileDownload value="#{reportePagoMB.imprimirExcelPagosUsuario()}"/>

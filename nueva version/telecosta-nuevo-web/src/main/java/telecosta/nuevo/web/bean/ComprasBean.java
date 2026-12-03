@@ -51,7 +51,7 @@ public class ComprasBean implements ComprasBeanLocal {
 
     @Override
     public List<Compra> listCompra() {
-        List<Compra> lst = em.createQuery("SELECT qj FROM Compra qj where qj.activo = true and qj.idtipocompra.idtipocompra not in (60)", Compra.class)
+        List<Compra> lst = em.createQuery("SELECT qj FROM Compra qj where qj.activo = true and qj.idtipocompra.idtipocompra not in (60) order by qj.fechacreacion desc", Compra.class)
                 .getResultList();
 
         if (lst == null || lst.isEmpty()) {

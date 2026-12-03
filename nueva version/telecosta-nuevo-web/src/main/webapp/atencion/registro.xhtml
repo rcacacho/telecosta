@@ -12,14 +12,23 @@
     </ui:define>
 
     <ui:define name="content">
-        <h:form id="frm_content">
-            <p:growl showDetail="false" showSummary="true"/>
-            <div align="center">
+        <h:outputStylesheet library="css" name="atencion-registro.css"/>
 
-                <p:tabView>
+        <h:form id="frm_content" styleClass="atencion-registration">
+            <p:growl showDetail="false" showSummary="true"/>
+            <main class="atencion-registration-page">
+                <header class="atencion-registration-heading">
+                    <div>
+                        <span class="atencion-registration-eyebrow">ATENCIÓN AL CLIENTE</span>
+                        <p>Registra la solicitud y completa los datos necesarios para asignar el ticket.</p>
+                    </div>
+                    <span class="atencion-registration-heading-icon pi pi-headphones" aria-hidden="true"></span>
+                </header>
+
+                <p:tabView styleClass="atencion-registration-tabs">
                     <p:tab id="tabCliente" title="Cliente">
-                        <p:panelGrid  columns="1" styleClass="no-border" style="width: 100%;"  >
-                            <p:panelGrid id="pg_cliente"  styleClass="no-border" style="width: 100%; margin-top: 1%; margin-left: 25px;"  >
+                        <p:outputPanel layout="block" styleClass="atencion-registration-section">
+                            <p:panelGrid id="pg_cliente" styleClass="no-border atencion-registration-grid" style="width: 100%;">
                                 <p:row>
                                     <p:column >
                                         <p:outputLabel value="Cliente:" styleClass="colorTitulo" style="font-weight: bold;" />
@@ -40,7 +49,7 @@
                                         </p:selectOneMenu>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel id="nom" value="#{registroAtencionMB.clienteSelected.nombres}" style="font-size: 16px!important;" />
+                                        <p:outputLabel id="nom" value="#{registroAtencionMB.clienteSelected.nombres}" styleClass="atencion-registration-value" />
                                     </p:column>
                                 </p:row>
 
@@ -95,7 +104,7 @@
                                                          required="true" requiredMessage="Debes ingresar una dirección">
                                             <p:ajax event="blur" process="@this" />
                                         </p:inputTextarea>
-                                        <h:outputText id="displaydir" style="margin-left: 650px;" /> 
+                                        <h:outputText id="displaydir" styleClass="atencion-registration-counter"/>
                                     </p:column>
                                 </p:row>
 
@@ -112,7 +121,7 @@
                                                          required="true" requiredMessage="Debes ingresar un motivo">
                                             <p:ajax event="blur" process="@this" />
                                         </p:inputTextarea>
-                                        <h:outputText id="display" style="margin-left: 650px;" /> 
+                                        <h:outputText id="display" styleClass="atencion-registration-counter"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -127,22 +136,22 @@
                                                          required="true" requiredMessage="Debes ingresar una referencia">
                                             <p:ajax event="blur" process="@this" />
                                         </p:inputTextarea>
-                                        <h:outputText id="display2" style="margin-left: 650px;" /> 
+                                        <h:outputText id="display2" styleClass="atencion-registration-counter"/>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
 
-                            <p:outputPanel  style="margin-top: 4%; margin-bottom: 20px; margin-right: 6%; margin-left: 34%;  font-size: 14px;"  >
-                                <p:commandButton value="Guardar" action="#{registroAtencionMB.saveAtencion()}" icon="ui-icon-disk" process="tabCliente"  
+                            <p:outputPanel layout="block" styleClass="atencion-registration-actions">
+                                <p:commandButton value="Guardar" action="#{registroAtencionMB.saveAtencion()}" icon="pi pi-save" process="tabCliente"
                                                  style=" margin-left: 5px; " onstart="return confirm('¿Confirmas guardar el ticket?');" update="@form"/>
-                                <p:commandButton value="Cancelar" process="@this" action="#{registroAtencionMB.regresar()}" icon="ui-icon-close" style="margin-left: 12px; " update="@form"/>
+                                <p:commandButton value="Cancelar" process="@this" action="#{registroAtencionMB.regresar()}" icon="pi pi-times" style="margin-left: 12px; " update="@form"/>
                             </p:outputPanel>
-                        </p:panelGrid>
+                        </p:outputPanel>
                     </p:tab>
 
                     <p:tab id="tabNuevoCliente" title="Nuevo Cliente">
-                        <p:panelGrid  columns="1" styleClass="no-border" style="width: 100%;"  >
-                            <p:panelGrid id="pg_clienteNuevo"  styleClass="no-border" style="width: 100%; margin-top: 1%; margin-left: 25px;"  >
+                        <p:outputPanel layout="block" styleClass="atencion-registration-section">
+                            <p:panelGrid id="pg_clienteNuevo" styleClass="no-border atencion-registration-grid" style="width: 100%;">
                                 <p:row>
                                     <p:column >
                                         <p:outputLabel value="Nombres:" styleClass="colorTitulo" style="font-weight: bold;" />
@@ -197,7 +206,7 @@
                                                          required="true" requiredMessage="Debes ingresar una dirección">
                                             <p:ajax event="blur" process="@this" />
                                         </p:inputTextarea>
-                                        <h:outputText id="displaydirNueva" style="margin-left: 650px;" /> 
+                                        <h:outputText id="displaydirNueva" styleClass="atencion-registration-counter"/>
                                     </p:column>
                                 </p:row>
 
@@ -214,7 +223,7 @@
                                                          required="true" requiredMessage="Debes ingresar un motivo">
                                             <p:ajax event="blur" process="@this" />
                                         </p:inputTextarea>
-                                        <h:outputText id="displayMot" style="margin-left: 650px;" /> 
+                                        <h:outputText id="displayMot" styleClass="atencion-registration-counter"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -229,20 +238,20 @@
                                                          required="true" requiredMessage="Debes ingresar una referencia">
                                             <p:ajax event="blur" process="@this" />
                                         </p:inputTextarea>
-                                        <h:outputText id="displayref" style="margin-left: 650px;" /> 
+                                        <h:outputText id="displayref" styleClass="atencion-registration-counter"/>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
 
-                            <p:outputPanel  style="margin-top: 4%; margin-bottom: 20px; margin-right: 6%; margin-left: 34%;  font-size: 14px;"  >
-                                <p:commandButton value="Guardar" action="#{registroAtencionMB.saveAtencionSinCliente()}" icon="ui-icon-disk" process="tabNuevoCliente"  
+                            <p:outputPanel layout="block" styleClass="atencion-registration-actions">
+                                <p:commandButton value="Guardar" action="#{registroAtencionMB.saveAtencionSinCliente()}" icon="pi pi-save" process="tabNuevoCliente"
                                                  style=" margin-left: 5px; " onstart="return confirm('¿Confirmas guardar el ticket?');" update="pg_clienteNuevo"/>
-                                <p:commandButton value="Cancelar" process="@this" action="#{registroAtencionMB.regresar()}" icon="ui-icon-close" style="margin-left: 12px; " update="@form"/>
+                                <p:commandButton value="Cancelar" process="@this" action="#{registroAtencionMB.regresar()}" icon="pi pi-times" style="margin-left: 12px; " update="@form"/>
                             </p:outputPanel>
-                        </p:panelGrid>
+                        </p:outputPanel>
                     </p:tab>
                 </p:tabView>
-            </div>
+            </main>
         </h:form>
     </ui:define>
 </ui:composition>

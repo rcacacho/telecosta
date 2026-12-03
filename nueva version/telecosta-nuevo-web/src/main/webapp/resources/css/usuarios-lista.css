@@ -1,0 +1,298 @@
+#content:has(.usuarios-page) {
+    box-sizing: border-box;
+    padding: 1.5rem 0 170px;
+    width: min(96vw, 1440px);
+}
+
+.usuarios-page {
+    --usuarios-ink: #172b4d;
+    --usuarios-muted: #64748b;
+    --usuarios-border: #e2e8f0;
+    --usuarios-accent: #087e8b;
+    color: var(--usuarios-ink);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.usuarios-heading,
+.usuarios-table-heading,
+.usuarios-table-toolbar {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+}
+
+.usuarios-heading {
+    margin: 0 0 1.25rem;
+}
+
+.usuarios-eyebrow {
+    color: var(--usuarios-accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.usuarios-heading p {
+    color: var(--usuarios-muted);
+    margin: .4rem 0 0;
+}
+
+.usuarios-heading-icon {
+    align-items: center;
+    background: #e8f5f6;
+    border-radius: 1rem;
+    color: var(--usuarios-accent);
+    display: flex;
+    font-size: 1.5rem;
+    height: 3.5rem;
+    justify-content: center;
+    width: 3.5rem;
+}
+
+.usuarios-results-card {
+    background: #ffffff;
+    border: 1px solid var(--usuarios-border);
+    border-radius: .9rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .05);
+    margin-bottom: 1.25rem;
+    padding: .5rem 1rem 1rem;
+}
+
+.usuarios-table .ui-datatable-header {
+    background: transparent;
+    border: 0;
+    padding: .5rem .15rem 1rem;
+}
+
+.usuarios-table-heading {
+    flex-wrap: wrap;
+    gap: .75rem;
+    text-align: left;
+}
+
+.usuarios-table-heading h2 {
+    color: var(--usuarios-ink);
+    font-size: 1.05rem;
+    margin: 0 0 .3rem;
+}
+
+.usuarios-table-heading span {
+    color: var(--usuarios-muted);
+}
+
+.usuarios-table-toolbar {
+    flex-wrap: wrap;
+    gap: .65rem;
+    justify-content: flex-end;
+}
+
+.usuarios-count {
+    align-items: center;
+    background: #f1f5f9;
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: .8rem;
+    gap: .4rem;
+    padding: .45rem .75rem;
+    white-space: nowrap;
+}
+
+.usuarios-add-button {
+    background: var(--usuarios-accent) !important;
+    border-color: var(--usuarios-accent) !important;
+    border-radius: .55rem;
+    font-weight: 600;
+    min-height: 2.6rem;
+}
+
+.usuarios-page .usuarios-add-button,
+.usuarios-page .usuarios-add-button * {
+    color: #ffffff !important;
+}
+
+.usuarios-table .ui-datatable-tablewrapper,
+.usuarios-assignment-table .ui-datatable-tablewrapper {
+    border: 1px solid var(--usuarios-border);
+    border-radius: .65rem;
+    overflow-x: auto;
+}
+
+.usuarios-table table {
+    min-width: 930px;
+}
+
+.usuarios-table thead th,
+.usuarios-assignment-table thead th {
+    background: #f8fafc !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--usuarios-border) !important;
+    color: #475569 !important;
+    font-size: .78rem !important;
+    font-weight: 700;
+    padding: .8rem .65rem !important;
+    text-align: left !important;
+    white-space: nowrap;
+}
+
+.usuarios-table tbody td,
+.usuarios-assignment-table tbody td {
+    border: 0 !important;
+    border-bottom: 1px solid #eef2f6 !important;
+    color: #334155;
+    font-size: .86rem;
+    padding: .7rem .65rem !important;
+    text-align: left !important;
+    white-space: normal;
+}
+
+.usuarios-table tbody tr:hover,
+.usuarios-assignment-table tbody tr:hover {
+    background: #f8fbfd;
+}
+
+.usuarios-table .usuarios-number-column,
+.usuarios-assignment-table .usuarios-number-column {
+    color: var(--usuarios-muted);
+    width: 3.5rem;
+}
+
+.usuarios-table .usuarios-actions-column {
+    box-sizing: border-box;
+    min-width: 10rem !important;
+    text-align: center !important;
+    width: 10rem !important;
+}
+
+.usuarios-row-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: .2rem;
+    justify-content: center;
+}
+
+.usuarios-icon-button {
+    border-radius: .45rem;
+    margin: 0 .12rem;
+}
+
+.usuarios-action-button {
+    border-radius: .45rem;
+    font-size: .78rem !important;
+    padding: .35rem .45rem !important;
+    white-space: nowrap;
+}
+
+.usuarios-table .ui-paginator,
+.usuarios-assignment-table .ui-paginator {
+    background: transparent;
+    border: 0;
+    padding: .9rem .25rem .15rem;
+}
+
+.usuarios-table .ui-datatable-emptymessage td,
+.usuarios-assignment-table .ui-datatable-emptymessage td {
+    color: var(--usuarios-muted);
+    padding: 2rem 1rem !important;
+    text-align: center !important;
+}
+
+.usuarios-dialog.ui-dialog {
+    border: 1px solid var(--usuarios-border);
+    border-radius: .85rem;
+    box-shadow: 0 16px 48px rgba(15, 23, 42, .2);
+    max-width: calc(100vw - 1.5rem);
+    overflow: hidden;
+}
+
+.usuarios-dialog .ui-dialog-titlebar {
+    background: #f8fafc;
+    border: 0;
+    border-bottom: 1px solid var(--usuarios-border);
+    color: var(--usuarios-ink);
+    padding: 1rem 1.2rem;
+}
+
+.usuarios-dialog .ui-dialog-content {
+    padding: 1.25rem;
+}
+
+.usuarios-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.usuarios-dialog-field {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    min-width: 0;
+}
+
+.usuarios-field-label {
+    color: #334155;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.usuarios-dialog-value {
+    color: var(--usuarios-ink);
+    font-size: 1rem;
+}
+
+.usuarios-dialog .usuarios-password,
+.usuarios-dialog .usuarios-password input,
+.usuarios-dialog .usuarios-municipality-select {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.usuarios-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    justify-content: flex-end;
+    margin: .25rem 0 .5rem;
+}
+
+.usuarios-dialog-actions .ui-button {
+    border-radius: .5rem;
+    min-height: 2.5rem;
+}
+
+.usuarios-assignment-table {
+    margin-top: .5rem;
+}
+
+.usuarios-assignment-table .usuarios-assignment-action-column {
+    text-align: center !important;
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    #content:has(.usuarios-page) {
+        padding: 1rem 0 170px;
+        width: calc(100vw - 1.25rem);
+    }
+
+    .usuarios-results-card {
+        border-radius: .7rem;
+        padding: .75rem;
+    }
+
+    .usuarios-table-toolbar {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .usuarios-add-button {
+        flex: 1;
+    }
+
+    .usuarios-dialog .ui-dialog-content {
+        padding: 1rem;
+    }
+}

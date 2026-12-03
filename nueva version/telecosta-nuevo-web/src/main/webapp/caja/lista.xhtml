@@ -12,9 +12,10 @@
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="listas-responsive.css"/>
 
         <h:form id="frm_content" enctype="multipart/form-data"> 
-            <div align="center">
+            <div align="center" class="lista-modern">
                 <ui:define name="pageTitle">
                     <h1 style="margin: 0 0 0 0;">Consulta Caja Agencia</h1>            
                 </ui:define>
@@ -23,15 +24,19 @@
                     <p:outputLabel value="Fecha inicio:"  styleClass="field-label" style="font-weight: bold;"  />
                     <p:outputLabel value="Fecha fin:"  styleClass="field-label" style="font-weight: bold;"  />
 
-                    <p:calendar id="cal_fechaInicio" placeholder="(elige una fecha)" locale="es" timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                value="#{listaCajaMB.fechaInicio}" navigator="true">  
+                    <p:datePicker id="cal_fechaInicio" placeholder="(elige una fecha)" locale="es"
+                                  timeZone="America/Guatemala" pattern="dd/MM/yyyy" showIcon="true"
+                                  monthNavigator="true" yearNavigator="true" yearRange="c-10:c+2"
+                                  value="#{listaCajaMB.fechaInicio}">
                         <p:ajax event="dateSelect" process="@this" />
-                    </p:calendar>
+                    </p:datePicker>
 
-                    <p:calendar id="cal_fechaFin" placeholder="(elige una fecha)" locale="es" timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                value="#{listaCajaMB.fechaFin}" navigator="true">  
+                    <p:datePicker id="cal_fechaFin" placeholder="(elige una fecha)" locale="es"
+                                  timeZone="America/Guatemala" pattern="dd/MM/yyyy" showIcon="true"
+                                  monthNavigator="true" yearNavigator="true" yearRange="c-10:c+2"
+                                  value="#{listaCajaMB.fechaFin}">
                         <p:ajax event="dateSelect" process="@this" />
-                    </p:calendar>
+                    </p:datePicker>
 
                     <p:outputLabel value="Municipio:"  styleClass="field-label" style="font-weight: bold;"  />
                     <p:outputLabel value="Sector:"  styleClass="field-label" style="font-weight: bold;"  />
@@ -50,22 +55,18 @@
                     </p:selectOneMenu>
 
                     <p:outputLabel value=""   />
-                    <p:panelGrid columns="2" styleClass="no-border" style="margin-left: 160px;">
+                    <p:panelGrid columns="2" styleClass="no-border">
                         <p:commandButton value="Buscar"  
                                          action="#{listaCajaMB.buscarCaja()}" process="@this"
-                                         class="boton boton-imgtxt-16 b-gris4 icon-buscar"
-                                         style="background-size: 20px 20px !important; float: right;
-                                         background-position: 4px 1px !important;"   
-                                         id="btn_buscar" icon="ui-icon-search"
+                                         styleClass="lista-search-button"
+                                         id="btn_buscar" icon="pi pi-search"
                                          update="frm_content"
                                          onstart="start();" oncomplete="stop();"/>
 
                         <p:commandButton value="Limpiar" 
                                          action="#{listaCajaMB.limpiarCampos()}"
-                                         class="boton boton-imgtxt-16 b-gris4 icon-limpiar"
-                                         style="background-size: 20px 20px !important; float: right;
-                                         background-position: 4px 1px !important;"
-                                         update="@form" icon="ui-icon-refresh" process="@this"
+                                         styleClass="ui-button-outlined lista-clear-button"
+                                         update="@form" icon="pi pi-filter-slash" process="@this"
                                          id="btn_limpiar"  onstart="start();" oncomplete="stop();"/>
                     </p:panelGrid>
                 </p:panelGrid>
@@ -131,12 +132,12 @@
                     <p:column width="16%" exportable="false" >
                         <p:commandButton value="Egreso" 
                                          style="margin-top: 3px;" process="@this" 
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-calculator"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-calculator"
                                          action="#{listaCajaMB.dialogEgreso(caj)}" update="@form"/>
 
                         <p:commandButton value="Detalle" 
                                          style="margin-top: 3px;" process="@this" 
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-search"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-search"
                                          action="#{listaCajaMB.detalleCaja(caj.idcajaagencia)}" update="@form"/>
                     </p:column>
                 </p:dataTable>
@@ -167,9 +168,9 @@
                     <h:outputText id="display" style="margin-left: 330px;" /> 
 
                     <p:outputPanel  style="margin-top: 4%; margin-bottom: 20px; margin-right: 6%; margin-left: 34%;  font-size: 14px;"  >
-                        <p:commandButton value="Guardar" action="#{listaCajaMB.egresoCaja()}" icon="ui-icon-disk" process="pgEgreso"  
+                        <p:commandButton value="Guardar" action="#{listaCajaMB.egresoCaja()}" icon="pi pi-save" process="pgEgreso"
                                          style=" margin-left: 5px; " onstart="return confirm('¿Confirmas guardar el egreso?');" update="@form"/>
-                        <p:commandButton value="Cancelar" process="@this" action="#{listaCajaMB.cerrarDialog()}" icon="ui-icon-close" style="margin-left: 12px;" 
+                        <p:commandButton value="Cancelar" process="@this" action="#{listaCajaMB.cerrarDialog()}" icon="pi pi-times" style="margin-left: 12px;"
                                          update="@form"/>
                     </p:outputPanel>
                 </p:panelGrid>

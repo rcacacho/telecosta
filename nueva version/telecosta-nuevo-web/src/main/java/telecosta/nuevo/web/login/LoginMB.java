@@ -12,7 +12,6 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
@@ -20,6 +19,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import tele.costa.nuevo.api.ejb.LoginBeanLocal;
 import tele.costa.nuevo.api.entity.Usuario;
 import telecosta.nuevo.web.utils.JsfUtil;
+import telecosta.nuevo.web.utils.PasswordHashUtil;
 import telecosta.nuevo.web.utils.SesionUsuarioMB;
 
 /**
@@ -45,20 +45,6 @@ public class LoginMB implements Serializable {
         static final PasswordEncoder INSTANCE = new Argon2PasswordEncoder(16, 32, 1, 19456, 2);
     }
 
-    private static String md5Hex(String texto) {
-        try {
-            MessageDigest md = MessageDigest.getInstance("MD5");
-            byte[] dig = md.digest(texto.getBytes(StandardCharsets.UTF_8));
-            StringBuilder sb = new StringBuilder();
-            for (byte b : dig) {
-                sb.append(String.format("%02x", b));
-            }
-            return sb.toString();
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException(e);
-        }
-    }
-
 // ===== 4. Método de login =====
     public String loginProject() {
         Usuario usu = loginBeanLocal.buscarPorUsuario(usuario);
@@ -72,7 +58,7 @@ public class LoginMB implements Serializable {
                 ok = EncoderHolder.INSTANCE.matches(password, guardado);
             } else {
                 // Hash MD5 antiguo: valida y lo convierte al hash nuevo
-                String md5Ingresado = md5Hex(password);
+                String md5Ingresado = PasswordHashUtil.md5Hex(password);
                 ok = MessageDigest.isEqual(
                         guardado.toLowerCase().getBytes(StandardCharsets.UTF_8),
                         md5Ingresado.getBytes(StandardCharsets.UTF_8));

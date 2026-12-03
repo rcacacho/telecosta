@@ -1,0 +1,161 @@
+.report-pf16 {
+    --report-ink: #172b4d;
+    --report-border: #e2e8f0;
+    --report-accent: #087e8b;
+    background: #ffffff;
+    border: 1px solid var(--report-border);
+    border-radius: .9rem;
+    box-sizing: border-box;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .05);
+    color: var(--report-ink);
+    max-width: 100%;
+    padding: 1.35rem;
+    text-align: left;
+}
+
+.report-pf16 > table {
+    border-collapse: separate;
+    border-spacing: 1rem 0;
+    width: 100%;
+}
+
+.report-pf16 .menu-perfil {
+    background: #f8fafc;
+    border: 1px solid var(--report-border);
+    border-radius: .7rem;
+    box-sizing: border-box;
+    padding: .75rem;
+}
+
+.report-pf16 .menu-perfil .ui-menu {
+    background: transparent;
+    border: 0;
+    width: 100% !important;
+}
+
+.report-pf16 .menu-perfil .ui-menuitem-link {
+    border-radius: .45rem;
+}
+
+.report-pf16 h4 {
+    color: var(--report-ink);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 1.25rem 0 .4rem !important;
+    text-align: left;
+}
+
+.report-pf16 .hr-mp {
+    border: 0;
+    border-top: 1px solid var(--report-border);
+    height: 0;
+    margin: .5rem 0 1rem !important;
+    width: 100% !important;
+}
+
+.report-pf16 .field-label,
+.report-pf16 .ui-outputlabel,
+.report-pf16 label {
+    color: #334155;
+    font-weight: 600;
+}
+
+.report-pf16 .ui-panelgrid {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+}
+
+.report-pf16 .ui-panelgrid-cell {
+    padding: .45rem .55rem;
+    vertical-align: middle;
+}
+
+.report-pf16 .ui-inputfield,
+.report-pf16 .ui-selectonemenu {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: .5rem;
+    box-sizing: border-box;
+    color: var(--report-ink);
+    max-width: 100%;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.report-pf16 .ui-inputfield {
+    min-height: 2.65rem;
+    padding: .6rem .75rem;
+}
+
+.report-pf16 .ui-selectonemenu {
+    min-height: 2.65rem;
+}
+
+.report-pf16 .ui-selectonemenu .ui-selectonemenu-label {
+    padding: .6rem .75rem;
+}
+
+.report-pf16 .ui-inputfield:focus,
+.report-pf16 .ui-selectonemenu:focus-within {
+    border-color: var(--report-accent);
+    box-shadow: 0 0 0 3px rgba(8, 126, 139, .14);
+    outline: none;
+}
+
+.report-pf16 .ui-calendar {
+    max-width: 100%;
+}
+
+.report-pf16 .ui-calendar input {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.report-pf16 .ui-button {
+    border-radius: .5rem;
+    float: none !important;
+    font-weight: 600;
+    min-height: 2.55rem;
+}
+
+.report-pf16 .report-action {
+    background: var(--report-accent) !important;
+    border-color: var(--report-accent) !important;
+    color: #ffffff !important;
+}
+
+.report-pf16 .report-action .ui-button-text,
+.report-pf16 .report-action .pi {
+    color: #ffffff !important;
+}
+
+@media (max-width: 760px) {
+    .report-pf16 {
+        border-radius: .7rem;
+        padding: 1rem;
+    }
+
+    .report-pf16 > table,
+    .report-pf16 > table > tbody,
+    .report-pf16 > table > tbody > tr,
+    .report-pf16 > table > tbody > tr > td {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .report-pf16 > table > tbody > tr > td {
+        padding: .5rem 0;
+    }
+
+    .report-pf16 .ui-panelgrid {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .report-pf16 .ui-selectonemenu,
+    .report-pf16 .ui-inputfield,
+    .report-pf16 .ui-calendar {
+        max-width: 100%;
+    }
+}

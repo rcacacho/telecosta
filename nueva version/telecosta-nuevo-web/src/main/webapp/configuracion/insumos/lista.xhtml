@@ -12,15 +12,16 @@
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="listas-responsive.css"/>
         <h:form id="frm_content">
-            <div align="center">
+            <div align="center" class="lista-modern">
                 <ui:define name="pageTitle">
                     <h1 style="margin: 0 0 0 0;">Consulta Configuración Insumo</h1>            
                 </ui:define>
                 <br/>
 
                 <div>
-                    <p:commandButton value="Agregar Insumo" style="float:left!important; margin-left:7.5% !important; margin-top: -15px!important;" styleClass="button-16 b-greylight-16" icon="ui-icon-plus" 
+                    <p:commandButton value="Agregar Insumo" styleClass="lista-search-button" icon="pi pi-plus"
                                      action="#{listaConfiguracionInsumoMB.linkRegistro()}" update="@all"/>
                 </div>
                 <br />
@@ -71,8 +72,8 @@
                     </p:column>
                     <p:column width="13%" exportable="false" >
                         <p:commandButton value="Eliminar" 
-                                         style="float:left!important; margin-left:7.5% !important;" process="@this" 
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-closethick"
+                                         process="@this"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-trash"
                                          action="#{listaConfiguracionInsumoMB.eliminar(col.idinsumo)}" update="@form"/>
                     </p:column>
                     <p:column headerText="Editar" width="5%">

@@ -1,50 +1,78 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
-                xmlns:ui="http://java.sun.com/jsf/facelets"                
+                xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:f="http://java.sun.com/jsf/core"
-                xmlns:h="http://java.sun.com/jsf/html"    
+                xmlns:h="http://java.sun.com/jsf/html"
                 xmlns:p="http://primefaces.org/ui"
                 template="/templates/template.xhtml">
 
     <ui:define name="pageTitle">
-        Reportes
+        <h3>Reporte de compras</h3>
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="compras-reporte.css"/>
+
         <h:form id="frm_content">
-            <div align="center">
-                <ui:define name="pageTitle">
-                    <h1 style="margin: 0 0 0 0;">Reportes</h1>            
-                </ui:define>
+            <main class="compra-report-page">
+                <header class="compra-report-heading">
+                    <div>
+                        <span class="compra-report-eyebrow">GESTIÓN DE COMPRAS</span>                       
+                        <p>Selecciona un rango de fechas para generar el reporte en Excel.</p>
+                    </div>
+                    <span class="compra-report-heading-icon pi pi-chart-bar" aria-hidden="true"></span>
+                </header>
 
-                <h3 style="margin-right: 190px;">Reporte de Compras</h3>
+                <section class="compra-report-card" aria-label="Parámetros del reporte">
+                    <div class="compra-report-section-heading">
+                        <span class="pi pi-calendar" aria-hidden="true"></span>
+                        <div>
+                            <h2>Rango de fechas</h2>
+                            <p>Indica la fecha inicial y final de las compras que deseas incluir.</p>
+                        </div>
+                    </div>
 
-                <p:panelGrid columns="2"  styleClass="no-border" style="margin-top: 10px;">
-                    <p:outputLabel value="Fecha Inicio:"  styleClass="field-label"  />
-                    <p:outputLabel value="Fecha Fin:"  styleClass="field-label"  />
+                    <div class="compra-report-filters">
+                        <div class="compra-report-field">
+                            <p:outputLabel for="cal_fechaInicio" value="Fecha de inicio"/>
+                            <p:datePicker id="cal_fechaInicio"
+                                          value="#{reporteCompraMB.fechaIncio}"
+                                          locale="es"
+                                          pattern="dd/MM/yyyy"
+                                          placeholder="Selecciona una fecha"
+                                          showIcon="true"
+                                          monthNavigator="true"
+                                          yearNavigator="true"
+                                          yearRange="c-10:c+2"/>
+                        </div>
+                        <div class="compra-report-field">
+                            <p:outputLabel for="cal_fechaFin" value="Fecha de fin"/>
+                            <p:datePicker id="cal_fechaFin"
+                                          value="#{reporteCompraMB.fechaFin}"
+                                          locale="es"
+                                          pattern="dd/MM/yyyy"
+                                          placeholder="Selecciona una fecha"
+                                          showIcon="true"
+                                          monthNavigator="true"
+                                          yearNavigator="true"
+                                          yearRange="c-10:c+2"/>
+                        </div>
+                    </div>
 
-                    <p:calendar id="cal_fechaInicio" placeholder="(elige una fecha)" locale="es" timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                value="#{reporteCompraMB.fechaIncio}" navigator="true">  
-                        <p:ajax event="dateSelect" process="@this" />
-                    </p:calendar>
-
-                    <p:calendar id="cal_fechaFin" placeholder="(elige una fecha)" locale="es" timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                value="#{reporteCompraMB.fechaFin}" navigator="true">  
-                        <p:ajax event="dateSelect" process="@this" />
-                    </p:calendar>
-
-                </p:panelGrid>
-
-                <p:panelGrid columns="1" styleClass="no-border">
-                    <p:commandButton value="Imprimir" style="float: left;"
-                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
-                                     onclick="PrimeFaces.monitorDownload(start, stop);" 
-                                     immediate="true" process="@this" update="@form" ajax="false">
-                        <p:fileDownload value="#{reporteCompraMB.imprimirExcelCompra()}"/>
-                    </p:commandButton>
-                </p:panelGrid>
-            </div> 
+                    <div class="compra-report-actions">
+                        <p:commandButton id="btn_generar"
+                                         value="Descargar Excel"
+                                         icon="pi pi-file-excel"
+                                         process="@form"
+                                         ajax="false"
+                                         styleClass="compra-report-download"
+                                         onclick="PrimeFaces.monitorDownload(start, stop);">
+                            <p:fileDownload value="#{reporteCompraMB.imprimirExcelCompra()}"/>
+                        </p:commandButton>
+                    </div>
+                </section>
+            </main>
         </h:form>
     </ui:define>
 </ui:composition>

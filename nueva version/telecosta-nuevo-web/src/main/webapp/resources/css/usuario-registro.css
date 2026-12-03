@@ -1,0 +1,176 @@
+#content:has(.usuario-registration-page) {
+    box-sizing: border-box;
+    padding: 1.5rem 0 170px;
+    width: min(96vw, 1100px);
+}
+
+.usuario-registration-page {
+    --usuario-registration-ink: #172b4d;
+    --usuario-registration-muted: #64748b;
+    --usuario-registration-border: #e2e8f0;
+    --usuario-registration-accent: #087e8b;
+    color: var(--usuario-registration-ink);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.usuario-registration-heading {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.usuario-registration-eyebrow {
+    color: var(--usuario-registration-accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.usuario-registration-heading p {
+    color: var(--usuario-registration-muted);
+    margin: .4rem 0 0;
+}
+
+.usuario-registration-heading-icon {
+    align-items: center;
+    background: #e8f5f6;
+    border-radius: 1rem;
+    color: var(--usuario-registration-accent);
+    display: flex;
+    font-size: 1.5rem;
+    height: 3.5rem;
+    justify-content: center;
+    width: 3.5rem;
+}
+
+.usuario-registration-card {
+    background: #ffffff;
+    border: 1px solid var(--usuario-registration-border);
+    border-radius: .9rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .05);
+    padding: 1.35rem;
+}
+
+.usuario-registration-section-heading {
+    align-items: center;
+    border-bottom: 1px solid #eef2f6;
+    display: flex;
+    gap: .8rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 1rem;
+}
+
+.usuario-registration-section-heading > .pi {
+    align-items: center;
+    background: #e8f5f6;
+    border-radius: .7rem;
+    color: var(--usuario-registration-accent);
+    display: inline-flex;
+    flex: 0 0 2.5rem;
+    font-size: 1.05rem;
+    height: 2.5rem;
+    justify-content: center;
+}
+
+.usuario-registration-section-heading h2 {
+    color: var(--usuario-registration-ink);
+    font-size: 1.05rem;
+    margin: 0 0 .25rem;
+}
+
+.usuario-registration-section-heading p {
+    color: var(--usuario-registration-muted);
+    font-size: .85rem;
+    margin: 0;
+}
+
+.usuario-registration-grid {
+    display: grid;
+    gap: 1rem 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.usuario-registration-field {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    min-width: 0;
+}
+
+.usuario-registration-field > label {
+    color: #334155;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.usuario-registration-page .ui-inputfield,
+.usuario-registration-page .ui-selectonemenu {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.usuario-registration-field .ui-selectonemenu {
+    align-items: center;
+    display: inline-flex;
+}
+
+.usuario-registration-actions {
+    border-top: 1px solid #eef2f6;
+    display: flex;
+    gap: .65rem;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+}
+
+.usuario-registration-actions .ui-button {
+    border-radius: .55rem;
+    font-weight: 600;
+    min-height: 2.6rem;
+}
+
+.usuario-registration-save {
+    background: var(--usuario-registration-accent) !important;
+    border-color: var(--usuario-registration-accent) !important;
+}
+
+.usuario-registration-page .usuario-registration-save,
+.usuario-registration-page .usuario-registration-save * {
+    color: #ffffff !important;
+}
+
+.usuario-registration-cancel {
+    color: #475569 !important;
+}
+
+@media (max-width: 760px) {
+    #content:has(.usuario-registration-page) {
+        padding: 1rem 0 170px;
+        width: calc(100vw - 1.25rem);
+    }
+
+    .usuario-registration-heading {
+        align-items: flex-start;
+    }
+
+    .usuario-registration-card {
+        border-radius: .7rem;
+        padding: 1rem;
+    }
+
+    .usuario-registration-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .usuario-registration-actions {
+        flex-direction: column-reverse;
+    }
+
+    .usuario-registration-actions .ui-button {
+        justify-content: center;
+        width: 100%;
+    }
+}

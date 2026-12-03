@@ -12,6 +12,7 @@ import java.io.InputStream;
 import java.io.Serializable;
 import java.io.UncheckedIOException;
 import java.math.BigDecimal;
+import java.nio.file.Path;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
@@ -192,7 +193,7 @@ public class ReporteCompraMB implements Serializable {
                 byte[] bytes = IOUtils.toByteArray(inputStream);
 
                 int pictureIdx = workbook.addPicture(
-                        bytes, Workbook.PICTURE_TYPE_PNG
+                        bytes, Workbook.PICTURE_TYPE_JPEG
                 );
 
                 Drawing<?> drawing = sheet.createDrawingPatriarch();
@@ -204,7 +205,10 @@ public class ReporteCompraMB implements Serializable {
                 anchor.setRow1(1);
 
                 Picture pict = drawing.createPicture(anchor, pictureIdx);
-                pict.resize(0.6, 4);
+                pict.resize(0.0625);
+                ClientAnchor pictureAnchor = (ClientAnchor) pict.getAnchor();
+                pictureAnchor.setRow2(pictureAnchor.getRow1() + 3);
+                pictureAnchor.setDy2(0);
             }
 
             // Columnas del reporte
@@ -376,11 +380,11 @@ public class ReporteCompraMB implements Serializable {
     }
 
     public String getOutputDir() {
-        return String.format("%sresources%sreports%sgenerated%s", getRealPath(), getDirSeparator(), getDirSeparator(), getDirSeparator());
+        return Path.of(getRealPath(), "resources", "reports", "generated").toString() + getDirSeparator();
     }
 
     public String getImagesDir() {
-        return String.format("%sresources%simages%s", getRealPath(), getDirSeparator(), getDirSeparator());
+        return Path.of(getRealPath(), "resources", "images").toString() + getDirSeparator();
     }
 
     public String getRealPath() {

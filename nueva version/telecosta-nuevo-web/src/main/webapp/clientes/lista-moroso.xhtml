@@ -12,9 +12,10 @@
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="listas-responsive.css"/>
         <h:form id="frm_content" enctype="multipart/form-data"> 
 
-            <div align="center">
+            <div align="center" class="lista-modern">
                 <ui:include src="/clientes/tab-menu.xhtml">
                     <ui:param name="activeIndex" value="1"/>
                 </ui:include>
@@ -22,9 +23,9 @@
                     <h1 style="margin: 0 0 0 0;">Consulta de Clientes</h1>            
                 </ui:define>
 
-                <p:panelGrid columns="1" styleClass="no-border" style="margin-left: 160px;">
-                    <p:commandButton value="Excel" style="float: left;"
-                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                <p:panelGrid columns="1" styleClass="no-border">
+                    <p:commandButton value="Excel"
+                                     styleClass="ui-button-outlined lista-action-button" icon="pi pi-file-excel"
                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                      immediate="true" process="@this" update="@form" ajax="false">
                         <p:fileDownload value="#{listaClienteMorosoMB.imprimirExcelCobro()}"/>
@@ -92,12 +93,12 @@
                     <p:column width="24%" exportable="false" >
                         <p:commandButton value="Pago" 
                                          style="margin-top: 3px;" process="@this" 
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-bullet"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-money-bill"
                                          action="#{listaClienteMorosoMB.pagoCliente(col.idcliente)}" update="@form"/>
 
                         <p:commandButton value="Detalle" 
                                          style="margin-top: 3px;" process="@this" 
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-search"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-search"
                                          action="#{listaClienteMorosoMB.detalleCliente(col.idcliente)}" update="@form"/>
                     </p:column>
                 </p:dataTable>

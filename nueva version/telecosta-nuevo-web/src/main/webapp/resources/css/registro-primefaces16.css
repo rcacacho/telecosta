@@ -1,0 +1,169 @@
+#content:has(.registration-pf16) {
+    box-sizing: border-box;
+    padding: 1.5rem 0 170px;
+    width: min(96vw, 1100px);
+}
+
+.registration-pf16 {
+    --registration-ink: #172b4d;
+    --registration-border: #cbd5e1;
+    --registration-accent: #087e8b;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: .9rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .05);
+    box-sizing: border-box;
+    color: var(--registration-ink);
+    margin: 0 auto;
+    max-width: 100%;
+    padding: 1.35rem;
+    width: 100%;
+}
+
+.registration-pf16 .ui-outputlabel,
+.registration-pf16 label {
+    color: #334155;
+    font-weight: 600;
+}
+
+.registration-pf16 .ui-panelgrid {
+    box-sizing: border-box;
+    margin-left: 0 !important;
+    max-width: 100%;
+}
+
+.registration-pf16 > .ui-panelgrid {
+    width: 100% !important;
+}
+
+.registration-pf16 .ui-panelgrid-cell {
+    min-width: 0;
+}
+
+.registration-pf16 .ui-inputfield,
+.registration-pf16 .ui-selectonemenu {
+    background: #ffffff;
+    border: 1px solid var(--registration-border);
+    border-radius: .5rem;
+    box-sizing: border-box;
+    color: var(--registration-ink);
+    max-width: 100%;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.registration-pf16 .ui-inputfield {
+    min-height: 2.65rem;
+    padding: .6rem .75rem;
+    width: 100%;
+}
+
+.registration-pf16 .ui-selectonemenu {
+    min-height: 2.65rem;
+    width: 100% !important;
+}
+
+.registration-pf16 .ui-selectonemenu .ui-selectonemenu-label {
+    padding: .6rem .75rem;
+}
+
+.registration-pf16 .ui-inputfield:focus,
+.registration-pf16 .ui-selectonemenu:focus-within {
+    border-color: var(--registration-accent);
+    box-shadow: 0 0 0 3px rgba(8, 126, 139, .14);
+    outline: none;
+}
+
+.registration-pf16 .ui-state-error,
+.registration-pf16 .ui-inputfield.ui-state-error {
+    border-color: #dc2626;
+}
+
+.registration-pf16 .ui-button {
+    background: var(--registration-accent) !important;
+    border-color: var(--registration-accent) !important;
+    border-radius: .5rem;
+    font-weight: 600;
+    min-height: 2.55rem;
+}
+
+.registration-pf16 .ui-button:not(:has(.pi-times)),
+.registration-pf16 .ui-button:not(:has(.pi-times)) .ui-button-text,
+.registration-pf16 .ui-button:not(:has(.pi-times)) .pi {
+    color: #ffffff !important;
+}
+
+.registration-pf16 .ui-button:has(.pi-times) {
+    background: #ffffff !important;
+    border-color: var(--registration-border) !important;
+    color: #475569 !important;
+}
+
+.registration-pf16 .ui-button:has(.pi-times) .ui-button-text,
+.registration-pf16 .ui-button:has(.pi-times) .pi {
+    color: #475569 !important;
+}
+
+.registration-pf16 .ui-button .pi {
+    line-height: 1;
+}
+
+.registration-pf16 .ui-outputpanel:has(.ui-button) {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    justify-content: flex-end;
+    margin: 1.25rem 0 0 !important;
+}
+
+.registration-pf16 .ui-calendar,
+.registration-pf16 .ui-datepicker {
+    box-sizing: border-box;
+    max-width: 100%;
+    width: 100%;
+}
+
+.registration-pf16 .ui-calendar input,
+.registration-pf16 .ui-datepicker input {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+}
+
+.registration-pf16 textarea.ui-inputfield {
+    min-height: 6rem;
+}
+
+.registration-pf16 .ui-messages,
+.registration-pf16 .ui-message {
+    border-radius: .5rem;
+}
+
+@media (max-width: 760px) {
+    #content:has(.registration-pf16) {
+        padding: 1rem 0 170px;
+        width: calc(100vw - 1.25rem);
+    }
+
+    .registration-pf16 {
+        max-width: 100%;
+        border-radius: .7rem;
+        padding: 1rem;
+    }
+
+    .registration-pf16 .ui-outputpanel:has(.ui-button) {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .registration-pf16 .ui-inputfield,
+    .registration-pf16 .ui-selectonemenu {
+        max-width: 100%;
+    }
+
+    .registration-pf16 .ui-outputpanel:has(.ui-button) .ui-button {
+        justify-content: center;
+        width: 100%;
+    }
+}

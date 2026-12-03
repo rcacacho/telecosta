@@ -1,12 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
-                xmlns:ui="http://java.sun.com/jsf/facelets"     
+                xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:f="http://java.sun.com/jsf/core"
-                xmlns:h="http://java.sun.com/jsf/html" 
+                xmlns:h="http://java.sun.com/jsf/html"
                 xmlns:p="http://primefaces.org/ui"
-                template="/templates/template.xhtml"
-                xmlns:shiro="http://shiro.apache.org/tags">
+                template="/templates/template.xhtml">
 
     <f:metadata>
         <f:viewParam name="idusuario" value="#{detalleUsuarioMB.idusuario}"/>
@@ -14,68 +13,61 @@
     </f:metadata>
 
     <ui:define name="pageTitle">
-        Detalle del colaborador
+        <h3>Detalle del colaborador</h3>
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="usuario-detalle.css"/>
+
         <h:form id="frm_content">
+            <main class="usuario-detail-page">
+                <header class="usuario-detail-heading">
+                    <div>
+                        <span class="usuario-detail-eyebrow">GESTIÓN DE USUARIOS</span>
+                        <p>Consulta la información registrada para este colaborador.</p>
+                    </div>
+                    <p:commandButton value="Regresar"
+                                     icon="pi pi-arrow-left"
+                                     action="#{detalleUsuarioMB.regresar()}"
+                                     ajax="false"
+                                     styleClass="ui-button-outlined usuario-detail-back"/>
+                </header>
 
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="1. Información del colaborador" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                    <td style="width: 50%;vertical-align: bottom;text-align: right!important;font-size: 13px;">
-                        <h:commandLink action="#{detalleUsuarioMB.regresar()}" style="text-decoration: none; margin-left: 25px;">
-                            <h:graphicImage library="images" name="regreso.png"   style="float: right !important;" width="20px;" title="Regresar"/>
-                        </h:commandLink>
-                    </td>
-                </tr>
-            </table>
+                <section class="usuario-detail-card" aria-label="Información del colaborador">
+                    <div class="usuario-detail-section-heading">
+                        <span class="usuario-detail-section-icon pi pi-user" aria-hidden="true"></span>
+                        <div>
+                            <h2>Información del colaborador</h2>
+                            <p>Datos de identificación y creación de la cuenta.</p>
+                        </div>
+                    </div>
 
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:panelGrid  id="pg_info" styleClass="no-border" style="width: 90%; margin-left: 4%;">
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Nombres:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Apellidos:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleUsuarioMB.usuario.nombres}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleUsuarioMB.usuario.apellidos}" style="font-size: 16px!important;">
-                        </p:outputLabel> 
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Usuario:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Fecha creación" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleUsuarioMB.usuario.usuario}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleUsuarioMB.usuario.fechacreacion}" style="font-size: 16px!important;" >
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel> 
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
+                    <div class="usuario-detail-grid">
+                        <div class="usuario-detail-field">
+                            <span class="usuario-detail-label">Nombres</span>
+                            <h:outputText value="#{detalleUsuarioMB.usuario.nombres}"
+                                          styleClass="usuario-detail-value"/>
+                        </div>
+                        <div class="usuario-detail-field">
+                            <span class="usuario-detail-label">Apellidos</span>
+                            <h:outputText value="#{detalleUsuarioMB.usuario.apellidos}"
+                                          styleClass="usuario-detail-value"/>
+                        </div>
+                        <div class="usuario-detail-field">
+                            <span class="usuario-detail-label">Usuario</span>
+                            <h:outputText value="#{detalleUsuarioMB.usuario.usuario}"
+                                          styleClass="usuario-detail-value"/>
+                        </div>
+                        <div class="usuario-detail-field">
+                            <span class="usuario-detail-label">Fecha de creación</span>
+                            <h:outputText value="#{detalleUsuarioMB.usuario.fechacreacion}"
+                                          styleClass="usuario-detail-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </h:form>
     </ui:define>
 </ui:composition>

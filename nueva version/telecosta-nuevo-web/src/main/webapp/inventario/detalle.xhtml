@@ -15,257 +15,164 @@
     </f:metadata>
 
     <ui:define name="pageTitle">
-        Detalle Insumo
+        <h3>Detalle de inventario</h3>
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="detalle-responsive.css"/>
+
         <h:form id="frm_content">
+            <main class="detalle-page">
+                <header class="detalle-heading">
+                    <div>
+                        <span class="detalle-eyebrow">GESTIÓN DE INVENTARIO</span>
+                        <p>Consulta el ingreso, las salidas y los traslados del insumo.</p>
+                    </div>
+                    <div class="detalle-actions">
+                        <p:commandButton value="Regresar"
+                                         icon="pi pi-arrow-left"
+                                         action="#{detalleInsumoMB.regresar()}"
+                                         ajax="false"
+                                         styleClass="ui-button-outlined detalle-back"/>
+                    </div>
+                </header>
 
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="1. Información del insumo" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
+                <section class="detalle-card" aria-label="Información del insumo">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-box" aria-hidden="true"></span>
+                        <div>
+                            <h2>Información del insumo</h2>
+                            <p>Datos de ingreso y existencias del material.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Código</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.idinsumo.codigo}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Descripción</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.idinsumo.descripcion}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">No. documento</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.nodocumento}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Proveedor o agencia</span>
+                            <span class="detalle-value">
+                                <h:outputText value="#{detalleInsumoMB.inventario.proveedor}"/>
+                                <h:outputText value=" #{detalleInsumoMB.inventario.idagenciaenvio.agencia}"/>
+                            </span>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Cantidad</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.existencia}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Precio</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.precio}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Total</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.total}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field detalle-field-wide">
+                            <span class="detalle-label">Observaciones</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.observacion}"
+                                          styleClass="detalle-value detalle-value-preformatted"/>
+                        </div>
+                    </div>
+                </section>
 
-                    <td style="width: 50%;vertical-align: bottom;text-align: right!important;font-size: 13px;">
-                        <h:commandLink action="#{detalleInsumoMB.regresar()}" style="text-decoration: none; margin-left: 25px;">
-                            <h:graphicImage library="images" name="regreso.png"   style="float: right !important;" width="20px;" title="Regresar"/>
-                        </h:commandLink>
-                    </td>
-                </tr>
-            </table>
+                <section class="detalle-card" aria-label="Salidas del insumo">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-upload" aria-hidden="true"></span>
+                        <div>
+                            <h2>Salidas del insumo</h2>
+                            <p>Información sobre la entrega y su responsable.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Cantidad de salida</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.salidas}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Responsable</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.responsable}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">No. documento de salida</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.nodocumentosalida}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Ruta</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.idruta.ruta}" styleClass="detalle-value"/>
+                        </div>
+                    </div>
+                </section>
 
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
+                <section class="detalle-card" aria-label="Traslado del insumo">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-share-alt" aria-hidden="true"></span>
+                        <div>
+                            <h2>Traslado del insumo</h2>
+                            <p>Información del movimiento entre agencias.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Cantidad trasladada</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.traslado}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Responsable</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.responsabletraslado}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">No. documento</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.nodocumentotraslado}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Agencia</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.idagenciaenvio.agencia}" styleClass="detalle-value"/>
+                        </div>
+                    </div>
+                </section>
 
-            <p:panelGrid  id="pg_info" styleClass="no-border" style="width: 90%; margin-left: 4%;">
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Código:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Descripción:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.idinsumo.codigo}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.idinsumo.descripcion}" style="font-size: 16px!important;">
-                        </p:outputLabel> 
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="No. Documento:" styleClass="colorTitulo" />
-                    </p:column>
-
-                    <p:column >
-                        <p:outputLabel value="Proveedor o Agencia:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.nodocumento}" style="font-size: 16px!important;" />
-                    </p:column>
-
-                    <p:column>
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.proveedor}" style="font-size: 16px!important;" />
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.idagenciaenvio.agencia}" style="font-size: 16px!important;" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Cantidad:" styleClass="colorTitulo" />
-                    </p:column>
-
-                    <p:column >
-                        <p:outputLabel value="Precio:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.existencia}" style="font-size: 16px!important;" />
-                    </p:column>
-
-                    <p:column>
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.precio}" style="font-size: 16px!important;" >
-                        </p:outputLabel> 
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Total:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column colspan="2" >
-                        <p:outputLabel value="Observaciones:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.total}" style="font-size: 16px!important;" />
-                    </p:column>
-                    <p:column colspan="2">
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.observacion}" style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
-
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="2. Información de las Salidas del insumo" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                </tr>
-            </table>
-
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:panelGrid styleClass="no-border" style="width: 90%; margin-left: 4%;" >
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Cantidad de salida:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="Responsable:" styleClass="colorTitulo"/>
-                    </p:column>    
-                </p:row>
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.salidas}"  style="font-size: 16px!important;">
-                        </p:outputLabel>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.responsable}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="No. Documento salida:" styleClass="colorTitulo"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Ruta:" styleClass="colorTitulo"/>
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.nodocumentosalida}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column style="width:40%">
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.idruta.ruta}" style="font-size: 16px!important;">
-                        </p:outputLabel>
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
-
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="3. Información del Traslado del insumo" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                </tr>
-            </table>
-
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:panelGrid styleClass="no-border" style="width: 90%; margin-left: 4%;" >
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Cantidad de Trasladada:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="Responsable:" styleClass="colorTitulo"/>
-                    </p:column>
-
-                </p:row>
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.traslado}"  style="font-size: 16px!important;">
-                        </p:outputLabel>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.responsabletraslado}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="No. Documento:" styleClass="colorTitulo"/>
-                    </p:column>  
-                    <p:column >
-                        <p:outputLabel value="Agencia:" styleClass="colorTitulo"/>
-                    </p:column>   
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.nodocumentotraslado}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column style="width:40%">
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.idagenciaenvio.agencia}" style="font-size: 16px!important;">
-                        </p:outputLabel>
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
-
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="4. Información de Registro y Actualización" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                </tr>
-            </table>
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:panelGrid styleClass="no-border" style="width: 90%; margin-left: 4%;" >
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Fecha ingreso sistema:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="Usuario ingreso al sistema:" styleClass="colorTitulo"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Fecha última modificación:" styleClass="colorTitulo"/>
-                    </p:column>    
-                </p:row>
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.fechacreacion}"  style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.usuariocreacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column style="width:40%">
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.fechamodificacion}" style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Usuario modifico:" styleClass="colorTitulo"/>
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="#{detalleInsumoMB.inventario.usuariomodificacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
+                <section class="detalle-card" aria-label="Registro y actualización">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-history" aria-hidden="true"></span>
+                        <div>
+                            <h2>Registro y actualización</h2>
+                            <p>Datos de creación y última modificación.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid detalle-grid-3">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de ingreso</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.fechacreacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Usuario de ingreso</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.usuariocreacion}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de última modificación</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.fechamodificacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Usuario que modificó</span>
+                            <h:outputText value="#{detalleInsumoMB.inventario.usuariomodificacion}" styleClass="detalle-value"/>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </h:form>
     </ui:define>
 </ui:composition>

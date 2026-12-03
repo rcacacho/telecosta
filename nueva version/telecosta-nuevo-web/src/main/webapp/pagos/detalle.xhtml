@@ -14,268 +14,226 @@
     </f:metadata>
 
     <ui:define name="pageTitle">
-        Detalle del pago
+        <h3>Detalle del pago</h3>
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="detalle-responsive.css"/>
+
         <h:form id="frm_content">
+            <main class="detalle-page">
+                <header class="detalle-heading">
+                    <div>
+                        <span class="detalle-eyebrow">GESTIÓN DE PAGOS</span>
+                        <p>Consulta la información del pago, sus comprobantes y su historial.</p>
+                    </div>
+                    <div class="detalle-actions">
+                        <p:commandButton value="Editar"
+                                         icon="pi pi-pencil"
+                                         action="#{detallePagoMB.editar()}"
+                                         ajax="false"
+                                         styleClass="detalle-primary"/>
+                        <p:commandButton value="Regresar"
+                                         icon="pi pi-arrow-left"
+                                         action="#{detallePagoMB.regresar()}"
+                                         ajax="false"
+                                         styleClass="ui-button-outlined detalle-back"/>
+                    </div>
+                </header>
 
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="1. Información del pago" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                    <td style="width: 50%;vertical-align: bottom;text-align: right!important;font-size: 13px;">
-                        <h:commandLink action="#{detallePagoMB.editar()}" style="text-decoration: none; ">
-                            <h:graphicImage library="images" name="editar.png"   style="float: right !important;" width="20px;" title="Editar"/>
-                        </h:commandLink>
-                    </td>
-
-                    <td style="width: 50%;vertical-align: bottom;text-align: right!important;font-size: 13px;">
-                        <h:commandLink action="#{detallePagoMB.regresar()}" style="text-decoration: none; margin-left: 25px;">
-                            <h:graphicImage library="images" name="regreso.png"   style="float: right !important;" width="20px;" title="Regresar"/>
-                        </h:commandLink>
-                    </td>
-                </tr>
-            </table>
-
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:panelGrid  id="pg_info" styleClass="no-border" style="width: 90%; margin-left: 4%;">
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Nombres:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Municipio:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Fecha Pago:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detallePagoMB.pago.idcliente.nombres}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detallePagoMB.pago.idcliente.idmunicipio.municipio}" style="font-size: 16px!important;">
-                        </p:outputLabel> 
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detallePagoMB.pago.fechapago}" style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Cantidad:" styleClass="colorTitulo" />
-                    </p:column>
-
-                    <p:column >
-                        <p:outputLabel value="Mes:" styleClass="colorTitulo" />
-                    </p:column>
-
-                    <p:column >
-                        <p:outputLabel value="Año:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detallePagoMB.pago.total}" style="font-size: 16px!important;" >
-                        </p:outputLabel> 
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detallePagoMB.pago.mes}" style="font-size: 16px!important;">
-                        </p:outputLabel>
-                    </p:column>
-
-                    <p:column>
-                        <p:outputLabel value="#{detallePagoMB.pago.anio}" style="font-size: 16px!important;" >
-                        </p:outputLabel> 
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Tipo:" styleClass="colorTitulo" />
-                    </p:column> 
-                    <p:column >
-                        <p:outputLabel value="Observaciones:" styleClass="colorTitulo" />
-                    </p:column>
-                </p:row>
-
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detallePagoMB.pago.idtipopago.pago}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="#{detallePagoMB.pago.observacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
-
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="2. Detalle del pago" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                </tr>
-            </table>
-
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:dataTable id="dt_pago" var="col" value="#{detallePagoMB.listDetalle}"
-                         emptyMessage="No hay detalles registrados" editable="true"
-                         styleClass="tabla-mp" style="width: 85%" rowIndexVar="rowId"
-                         rows="10" paginator="#{detallePagoMB.listDetalle.size()>5}"  paginatorPosition="bottom">
-
-                <p:ajax event="rowEdit" listener="#{detallePagoMB.onRowEdit}" update="dt_pago"/>
-
-                <p:column headerText="No." style="width: 5%;">
-                    #{rowId+1}
-                </p:column>
-
-                <p:column headerText="Forma Pago" width="25%" >
-                    <p:outputLabel value="#{col.idformapago.forma}"/>
-                </p:column>
-
-                <p:column id="no" headerText="No. Factura" width="8%" >
-                    <p:cellEditor>
-                        <f:facet name="output">
-                            <p:outputLabel value="#{col.nofactura}"/>
-                        </f:facet>
-                        <f:facet name="input">
-                            <p:inputText value="#{col.nofactura}" size="15" >
-                                <p:ajax event="blur" process="@this"/>
-                            </p:inputText> 
-                        </f:facet>
-                    </p:cellEditor>
-                </p:column>
-
-                <p:column headerText="Serie" width="20%" >
-                    <p:cellEditor>
-                        <f:facet name="output">
-                            <p:outputLabel value="#{col.serie}"/>
-                        </f:facet>
-                        <f:facet name="input">
-                            <p:selectOneMenu id="serie" value="#{col.idseriefactura}" style="width: 70px;" 
-                                             converter="entityConverter" filter="true" filterMatchMode="contains">
-                                <p:ajax  listener="#{detallePagoMB.cargarSerie(col.idseriefactura)}" />
-                                <f:selectItem itemLabel="(selecciona una serie)" itemValue="" noSelectionOption="true" />
-                                <f:selectItems value="#{detallePagoMB.listSerieFactura}"  var="serie" itemLabel="#{serie.serie}" itemValue="#{serie}"/>
-                            </p:selectOneMenu>
-                        </f:facet>
-                    </p:cellEditor>
-                </p:column>
-
-                <p:column headerText="Monto Pagado" width="7%" >
-                    <p:cellEditor>
-                        <f:facet name="output">
-                            <p:outputLabel value="#{col.montopagado}"/>
-                        </f:facet>
-                        <f:facet name="input">
-                            <p:inputText value="#{col.montopagado}" size="15" >
-                                <p:ajax event="blur" process="@this"/>
-                            </p:inputText> 
-                        </f:facet>
-                    </p:cellEditor>
-                </p:column>
-
-                <p:column headerText="Fecha Pago" width="10%" >
-                    <p:cellEditor>
-                        <f:facet name="output">
-                            <p:outputLabel value="#{col.fechapago}">
+                <section class="detalle-card" aria-label="Información del pago">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-money-bill" aria-hidden="true"></span>
+                        <div>
+                            <h2>Información del pago</h2>
+                            <p>Datos del cliente, periodo y forma de pago.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid detalle-grid-3">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Nombres</span>
+                            <h:outputText value="#{detallePagoMB.pago.idcliente.nombres}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Municipio</span>
+                            <h:outputText value="#{detallePagoMB.pago.idcliente.idmunicipio.municipio}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de pago</span>
+                            <h:outputText value="#{detallePagoMB.pago.fechapago}" styleClass="detalle-value">
                                 <f:convertDateTime pattern="dd/MM/yyyy"/>
-                            </p:outputLabel>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Cantidad</span>
+                            <h:outputText value="#{detallePagoMB.pago.total}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Mes</span>
+                            <h:outputText value="#{detallePagoMB.pago.mes}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Año</span>
+                            <h:outputText value="#{detallePagoMB.pago.anio}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Tipo</span>
+                            <h:outputText value="#{detallePagoMB.pago.idtipopago.pago}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field detalle-field-wide">
+                            <span class="detalle-label">Observaciones</span>
+                            <h:outputText value="#{detallePagoMB.pago.observacion}"
+                                          styleClass="detalle-value detalle-value-preformatted"/>
+                        </div>
+                    </div>
+                </section>
 
-                        </f:facet>
-                        <f:facet name="input">
-                            <p:calendar id="cal_fechaPago" placeholder="(elige una fecha)" locale="es" 
-                                        timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                        value="#{col.fechapago}" navigator="true">  
-                                <p:ajax event="dateSelect" process="@this" />
-                            </p:calendar> 
-                        </f:facet>
-                    </p:cellEditor>
-                </p:column>
+                <section class="detalle-card" aria-label="Detalle del pago">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-receipt" aria-hidden="true"></span>
+                        <div>
+                            <h2>Comprobantes del pago</h2>
+                            <p>Los renglones pueden editarse con los controles de la tabla.</p>
+                        </div>
+                    </div>
+                    <p:dataTable id="dt_pago"
+                                 var="col"
+                                 value="#{detallePagoMB.listDetalle}"
+                                 emptyMessage="No hay detalles registrados."
+                                 editable="true"
+                                 styleClass="detalle-table"
+                                 rowIndexVar="rowId"
+                                 rows="10"
+                                 paginator="#{detallePagoMB.listDetalle.size() > 5}"
+                                 paginatorPosition="bottom">
+                        <p:ajax event="rowEdit" listener="#{detallePagoMB.onRowEdit}" update="dt_pago"/>
+                        <p:column headerText="No.">
+                            #{rowId + 1}
+                        </p:column>
+                        <p:column headerText="Forma de pago">
+                            <h:outputText value="#{col.idformapago.forma}"/>
+                        </p:column>
+                        <p:column id="no" headerText="No. factura">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:outputText value="#{col.nofactura}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <p:inputText value="#{col.nofactura}" size="15">
+                                        <p:ajax event="blur" process="@this"/>
+                                    </p:inputText>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
+                        <p:column headerText="Serie">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:outputText value="#{col.serie}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <p:selectOneMenu id="serie"
+                                                     value="#{col.idseriefactura}"
+                                                     converter="entityConverter"
+                                                     filter="true"
+                                                     filterMatchMode="contains">
+                                        <p:ajax listener="#{detallePagoMB.cargarSerie(col.idseriefactura)}"/>
+                                        <f:selectItem itemLabel="(selecciona una serie)"
+                                                      itemValue=""
+                                                      noSelectionOption="true"/>
+                                        <f:selectItems value="#{detallePagoMB.listSerieFactura}"
+                                                       var="serie"
+                                                       itemLabel="#{serie.serie}"
+                                                       itemValue="#{serie}"/>
+                                    </p:selectOneMenu>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
+                        <p:column headerText="Monto pagado">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:outputText value="#{col.montopagado}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <p:inputText value="#{col.montopagado}" size="15">
+                                        <p:ajax event="blur" process="@this"/>
+                                    </p:inputText>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
+                        <p:column headerText="Fecha de pago">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:outputText value="#{col.fechapago}">
+                                        <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                    </h:outputText>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <p:datePicker id="cal_fechaPago"
+                                                  placeholder="(elige una fecha)"
+                                                  locale="es"
+                                                  timeZone="America/Guatemala"
+                                                  pattern="dd/MM/yyyy"
+                                                  showIcon="true"
+                                                  monthNavigator="true"
+                                                  yearNavigator="true"
+                                                  yearRange="c-10:c+2"
+                                                  value="#{col.fechapago}">
+                                        <p:ajax event="dateSelect" process="@this"/>
+                                    </p:datePicker>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
+                        <p:column headerText="Monto cobrado">
+                            <h:outputText value="#{col.montocobrado}"/>
+                        </p:column>
+                        <p:column headerText="Editar" exportable="false">
+                            <p:rowEditor editTitle="Editar" cancelTitle="Cancelar" saveTitle="Guardar"/>
+                        </p:column>
+                    </p:dataTable>
+                </section>
 
-                <p:column headerText="Monto Cobrado" width="20%" >
-                    <p:outputLabel value="#{col.montocobrado}"/>
-                </p:column>
-
-                <p:column headerText="Editar" width="8%">
-                    <p:rowEditor />
-                </p:column>
-            </p:dataTable>
-
-            <table style="width: 100%; margin-top: 23px;">
-                <tr>
-                    <td style="width: 50%;">
-                        <p:outputLabel value="3. Información de Registro y Actualización" 
-                                       style="font-size: 16px !important; display: block; width: 100%; text-align: left;" />
-                    </td>
-                </tr>
-            </table>
-            <hr class="hr-mp" style="margin-bottom: 10px!important;"/>
-
-            <p:panelGrid styleClass="no-border" style="width: 90%; margin-left: 4%;" >
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Fecha ingreso sistema:" styleClass="colorTitulo" />
-                    </p:column>
-                    <p:column>
-                        <p:outputLabel value="Usuario ingreso al sistema:" styleClass="colorTitulo"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Fecha última modificación:" styleClass="colorTitulo"/>
-                    </p:column>    
-                </p:row>
-                <p:row>
-                    <p:column>
-                        <p:outputLabel value="#{detallePagoMB.pago.fechacreacion}"  style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detallePagoMB.pago.usuariocreacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column style="width:40%">
-                        <p:outputLabel value="#{detallePagoMB.pago.fechamodificacion}" style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="Usuario modifico:" styleClass="colorTitulo"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Fecha supresión sistema:" styleClass="colorTitulo"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="Usuario supresión sistema:" styleClass="colorTitulo"/>
-                    </p:column>
-                </p:row>
-                <p:row>
-                    <p:column >
-                        <p:outputLabel value="#{detallePagoMB.pago.usuariomodificacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detallePagoMB.pago.fechaeliminacion}" style="font-size: 16px!important;">
-                            <f:convertDateTime pattern="dd/MM/yyyy"/>
-                        </p:outputLabel>
-                    </p:column>
-                    <p:column >
-                        <p:outputLabel value="#{detallePagoMB.pago.usuarioeliminacion}" style="font-size: 16px!important;"/>
-                    </p:column>
-                </p:row>
-            </p:panelGrid>
+                <section class="detalle-card" aria-label="Registro y actualización">
+                    <div class="detalle-section-heading">
+                        <span class="detalle-section-icon pi pi-history" aria-hidden="true"></span>
+                        <div>
+                            <h2>Registro y actualización</h2>
+                            <p>Historial de creación, modificación y supresión.</p>
+                        </div>
+                    </div>
+                    <div class="detalle-grid detalle-grid-3">
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de ingreso</span>
+                            <h:outputText value="#{detallePagoMB.pago.fechacreacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Usuario de ingreso</span>
+                            <h:outputText value="#{detallePagoMB.pago.usuariocreacion}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de última modificación</span>
+                            <h:outputText value="#{detallePagoMB.pago.fechamodificacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Usuario que modificó</span>
+                            <h:outputText value="#{detallePagoMB.pago.usuariomodificacion}" styleClass="detalle-value"/>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Fecha de supresión</span>
+                            <h:outputText value="#{detallePagoMB.pago.fechaeliminacion}" styleClass="detalle-value">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </div>
+                        <div class="detalle-field">
+                            <span class="detalle-label">Usuario de supresión</span>
+                            <h:outputText value="#{detallePagoMB.pago.usuarioeliminacion}" styleClass="detalle-value"/>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </h:form>
     </ui:define>
 </ui:composition>

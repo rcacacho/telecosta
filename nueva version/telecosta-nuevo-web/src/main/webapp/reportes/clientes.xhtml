@@ -13,7 +13,7 @@
 
     <ui:define name="content">
         <h:form id="frm_content">
-            <div align="center">
+            <div class="report-pf16" align="center">
                 <ui:define name="pageTitle">
                     <h1 style="margin: 0 0 0 0;">Reportes</h1>            
                 </ui:define>
@@ -36,13 +36,13 @@
                                 <hr class="hr-mp" style="margin-bottom: 5px!important;"/>
                                 <p:panelGrid columns="2" styleClass="no-border">
                                     <p:commandButton value="PDF" style="float: left;"
-                                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                                     styleClass="report-action" icon="pi pi-print"
                                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                                      immediate="true" process="@this" update="@form" ajax="false">
                                         <p:fileDownload value="#{reporteClienteMB.generarPdfClientes()}"/>
                                     </p:commandButton>
                                     <p:commandButton value="Excel" style="float: left;"
-                                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                                     styleClass="report-action" icon="pi pi-print"
                                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                                      immediate="true" process="@this" update="@form" ajax="false">
                                         <p:fileDownload value="#{reporteClienteMB.imprimirExcelCliente()}"/>
@@ -65,13 +65,13 @@
                                     </p:selectOneMenu>
 
                                     <p:commandButton value="PDF" style="float: left;"
-                                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                                     styleClass="report-action" icon="pi pi-print"
                                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                                      immediate="true" process="@this" update="@form" ajax="false">
                                         <p:fileDownload value="#{reporteClienteMB.generarPdfTipoCliente()}"/>
                                     </p:commandButton>
                                     <p:commandButton value="Excel" style="float: left;"
-                                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                                     styleClass="report-action" icon="pi pi-print"
                                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                                      immediate="true" process="@this" update="@form" ajax="false">
                                         <p:fileDownload value="#{reporteClienteMB.imprimirExcelTipoCliente()}"/>
@@ -102,13 +102,13 @@
                                     </p:selectOneMenu>
 
                                     <p:commandButton value="PDF" style="float: left;"
-                                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                                     styleClass="report-action" icon="pi pi-print"
                                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                                      immediate="true" process="@this" update="@form" ajax="false">
                                         <p:fileDownload value="#{reporteClienteMB.generarPdfMunicipioCliente()}"/>
                                     </p:commandButton>
                                     <p:commandButton value="Excel" style="float: left;"
-                                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                                     styleClass="report-action" icon="pi pi-print"
                                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                                      immediate="true" process="@this" update="@form" ajax="false">
                                         <p:fileDownload value="#{reporteClienteMB.imprimirExcelClienteMuncipio()}"/>
@@ -143,7 +143,7 @@
                                     </p:panelGrid>
 
                                     <p:commandButton value="Excel" style="float: left;"
-                                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                                     styleClass="report-action" icon="pi pi-print"
                                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                                      immediate="true" process="@this" update="@form" ajax="false">
                                         <p:fileDownload value="#{reporteClienteMB.imprimirExcelClienteCorte()}"/>

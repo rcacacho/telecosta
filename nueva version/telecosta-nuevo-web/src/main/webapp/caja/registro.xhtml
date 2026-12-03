@@ -12,7 +12,7 @@
     </ui:define>
 
     <ui:define name="content">
-        <h:form id="frm_content">
+        <h:form id="frm_content" styleClass="registration-pf16">
             <p:growl  showDetail="false" showSummary="true"/>
             <div align="center">
 
@@ -69,14 +69,14 @@
                 </p:panelGrid>
 
                 <p:outputPanel  style="margin-top: 4%; margin-bottom: 20px; margin-right: 6%;  font-size: 14px;"  >
-                    <p:commandButton value="Buscar" action="#{registroCajaMB.cargarFacturas()}" icon="ui-icon-search" process="@this"  
+                    <p:commandButton value="Buscar" action="#{registroCajaMB.cargarFacturas()}" icon="pi pi-search" process="@this"
                                      style="margin-left: 5px;"  update="dt_factura"/>
 
                     <p:commandButton value="Limpiar" 
                                      action="#{registroCajaMB.limpiarCampos()}"
                                      class="boton boton-imgtxt-16 b-gris4 icon-limpiar"
                                      style="margin-left: 5px;"
-                                     update="@form" icon="ui-icon-refresh" process="@this"
+                                     update="@form" icon="pi pi-refresh" process="@this"
                                      id="btn_limpiar"  onstart="start();" oncomplete="stop();"/>
                 </p:outputPanel>
 
@@ -132,16 +132,16 @@
                             </p:outputLabel> 
                         </p:column>
                         <p:column>
-                            <p:commandButton value="Calcular" action="#{registroCajaMB.calcularMonto()}" icon="ui-icon-calculator" process="@this"  
+                            <p:commandButton value="Calcular" action="#{registroCajaMB.calcularMonto()}" icon="pi pi-calculator" process="@this"
                                              style=" margin-left: 5px;"  update="pg_calculo"/>
                         </p:column>
                     </p:row>
                 </p:panelGrid>
 
                 <p:outputPanel  style="margin-top: 4%; margin-bottom: 20px; margin-right: 6%; font-size: 14px;"  >
-                    <p:commandButton value="Guardar" action="#{registroCajaMB.saveCaja()}" icon="ui-icon-disk" process="@this"  
+                    <p:commandButton value="Guardar" action="#{registroCajaMB.saveCaja()}" icon="pi pi-save" process="@this"
                                      style=" margin-left: 5px; " onstart="return confirm('¿Confirmas guardar la caja?');" update="@form"/>
-                    <p:commandButton value="Cancelar" process="@this" action="#{registroCajaMB.regresar()}" icon="ui-icon-close" style="margin-left: 12px; " update="@form"/>
+                    <p:commandButton value="Cancelar" process="@this" action="#{registroCajaMB.regresar()}" icon="pi pi-times" style="margin-left: 12px; " update="@form"/>
                 </p:outputPanel>
             </div>
         </h:form>

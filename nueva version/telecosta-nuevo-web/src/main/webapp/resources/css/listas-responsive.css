@@ -1,0 +1,186 @@
+#content:has(.lista-modern) {
+    box-sizing: border-box;
+    padding: 1.5rem 0 170px;
+    width: min(96vw, 1440px);
+}
+
+.lista-modern {
+    --lista-ink: #172b4d;
+    --lista-muted: #64748b;
+    --lista-border: #e2e8f0;
+    --lista-accent: #087e8b;
+    color: var(--lista-ink);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0 auto;
+    text-align: left;
+    width: 100%;
+}
+
+.lista-modern h1 {
+    color: var(--lista-ink);
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    margin: .5rem 0 1rem;
+    text-align: left;
+}
+
+.lista-modern .ui-panelgrid {
+    background: #ffffff;
+    border: 1px solid var(--lista-border);
+    border-radius: .75rem;
+    box-sizing: border-box;
+    margin: .75rem auto;
+    max-width: 100%;
+    padding: .35rem;
+}
+
+.lista-modern .ui-panelgrid .ui-panelgrid-cell,
+.lista-modern .ui-panelgrid tbody td {
+    border: 0 !important;
+    padding: .45rem .55rem !important;
+    vertical-align: middle;
+}
+
+.lista-modern .field-label,
+.lista-modern .ui-panelgrid label {
+    color: #334155;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.lista-modern .ui-inputfield,
+.lista-modern .ui-selectonemenu,
+.lista-modern .ui-datepicker {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.lista-modern .ui-selectonemenu {
+    width: 100% !important;
+}
+
+.lista-modern .ui-inputfield {
+    min-width: 0;
+}
+
+.lista-modern .ui-calendar {
+    display: flex;
+    width: 100%;
+}
+
+.lista-modern .ui-calendar input {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+}
+
+.lista-modern .ui-calendar .ui-button {
+    flex: 0 0 auto;
+}
+
+.lista-modern .ui-panelgrid .ui-button,
+.lista-modern .ui-button {
+    border-radius: .5rem;
+    font-weight: 600;
+    min-height: 2.45rem;
+}
+
+.lista-modern .ui-panelgrid .ui-button {
+    float: none !important;
+    margin: .15rem !important;
+}
+
+.lista-modern .lista-search-button {
+    background: var(--lista-accent) !important;
+    border-color: var(--lista-accent) !important;
+    color: #ffffff !important;
+}
+
+.lista-modern .lista-search-button .ui-button-icon-left,
+.lista-modern .lista-search-button .ui-button-icon-right {
+    color: #ffffff !important;
+}
+
+.lista-modern .lista-clear-button,
+.lista-modern .lista-action-button {
+    color: var(--lista-accent) !important;
+}
+
+.lista-modern .ui-datatable {
+    margin: 1rem auto;
+    max-width: 100%;
+    width: 100% !important;
+}
+
+.lista-modern .ui-datatable-tablewrapper {
+    border: 1px solid var(--lista-border);
+    border-radius: .65rem;
+    overflow-x: auto;
+}
+
+.lista-modern .ui-datatable table {
+    min-width: 860px;
+}
+
+.lista-modern .ui-datatable thead th {
+    background: #f8fafc !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--lista-border) !important;
+    color: #475569 !important;
+    font-size: .78rem !important;
+    font-weight: 700;
+    padding: .75rem .6rem !important;
+    text-align: left !important;
+    white-space: nowrap;
+}
+
+.lista-modern .ui-datatable tbody td {
+    border: 0 !important;
+    border-bottom: 1px solid #eef2f6 !important;
+    color: #334155;
+    font-size: .85rem;
+    padding: .65rem .6rem !important;
+    text-align: left !important;
+    white-space: normal;
+}
+
+.lista-modern .ui-datatable tbody tr:hover {
+    background: #f8fbfd;
+}
+
+.lista-modern .ui-datatable .ui-paginator {
+    background: transparent;
+    border: 0;
+    padding: .85rem .25rem .15rem;
+}
+
+.lista-modern .ui-datatable .ui-datatable-emptymessage td {
+    color: var(--lista-muted);
+    padding: 2rem 1rem !important;
+    text-align: center !important;
+}
+
+.lista-modern .ui-datatable .ui-row-editor {
+    margin: 0 .2rem;
+}
+
+@media (max-width: 760px) {
+    #content:has(.lista-modern) {
+        padding: 1rem 0 170px;
+        width: calc(100vw - 1.25rem);
+    }
+
+    .lista-modern .ui-panelgrid {
+        margin: .6rem auto;
+        padding: .25rem;
+    }
+
+    .lista-modern .ui-panelgrid .ui-panelgrid-cell,
+    .lista-modern .ui-panelgrid tbody td {
+        padding: .35rem !important;
+    }
+
+    .lista-modern .ui-panelgrid .ui-button {
+        justify-content: center;
+    }
+}

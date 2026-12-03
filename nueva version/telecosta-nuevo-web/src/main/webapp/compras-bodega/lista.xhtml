@@ -12,9 +12,10 @@
     </ui:define>
 
     <ui:define name="content">
+        <h:outputStylesheet library="css" name="listas-responsive.css"/>
 
         <h:form id="frm_content">
-            <div align="center">
+            <div align="center" class="lista-modern">
                 <ui:define name="pageTitle">
                     <h1 style="margin: 0 0 0 0;">Consulta de Compras</h1>            
                 </ui:define>
@@ -23,30 +24,28 @@
                     <p:outputLabel value="Fecha Inicio:"  styleClass="field-label" style="font-weight: bold;"  />
                     <p:outputLabel value="Fecha Fin:"  styleClass="field-label" style="font-weight: bold;"  />
 
-                    <p:calendar id="cal_fechaInicio" placeholder="(elige una fecha)" locale="es" timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                value="#{listaBodegaCompraMB.fechaInicio}" navigator="true">  
-                    </p:calendar>
+                    <p:datePicker id="cal_fechaInicio" placeholder="(elige una fecha)" locale="es"
+                                  timeZone="America/Guatemala" pattern="dd/MM/yyyy" showIcon="true"
+                                  monthNavigator="true" yearNavigator="true" yearRange="c-10:c+2"
+                                  value="#{listaBodegaCompraMB.fechaInicio}"/>
 
-                    <p:calendar id="cal_fechaFin" placeholder="(elige una fecha)" locale="es" timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                value="#{listaBodegaCompraMB.fechaFin}" navigator="true">  
-                    </p:calendar>
+                    <p:datePicker id="cal_fechaFin" placeholder="(elige una fecha)" locale="es"
+                                  timeZone="America/Guatemala" pattern="dd/MM/yyyy" showIcon="true"
+                                  monthNavigator="true" yearNavigator="true" yearRange="c-10:c+2"
+                                  value="#{listaBodegaCompraMB.fechaFin}"/>
 
-                    <p:panelGrid columns="2" styleClass="no-border" style="margin-left: 10px;">
+                    <p:panelGrid columns="2" styleClass="no-border">
                         <p:commandButton value="Buscar"  
                                          action="#{listaBodegaCompraMB.buscarCompra()}" 
-                                         class="boton boton-imgtxt-16 b-gris4 icon-buscar"
-                                         style="background-size: 20px 20px !important; float: right;
-                                         background-position: 4px 1px !important;"   
-                                         id="btn_buscar"  icon="ui-icon-search"
+                                         styleClass="lista-search-button"
+                                         id="btn_buscar" icon="pi pi-search"
                                          update="frm_content"
                                          onstart="start();" oncomplete="stop();"/>
 
                         <p:commandButton value="Limpiar" 
                                          action="#{listaBodegaCompraMB.limpiarCampos()}"
-                                         class="boton boton-imgtxt-16 b-gris4 icon-limpiar"
-                                         style="background-size: 20px 20px !important; float: right;
-                                         background-position: 4px 1px !important;"
-                                         update="@form" icon="ui-icon-refresh"
+                                         styleClass="ui-button-outlined lista-clear-button"
+                                         update="@form" icon="pi pi-filter-slash"
                                          id="btn_limpiar"  onstart="start();" oncomplete="stop();"/>
                     </p:panelGrid>
                 </p:panelGrid>
@@ -140,8 +139,8 @@
 
                     <p:column width="20%" exportable="false" >
                         <p:commandButton value="Eliminar" 
-                                         style="float:left!important; margin-left:7.5% !important;" process="@this" 
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-closethick"
+                                         process="@this"
+                                         styleClass="ui-button-outlined lista-action-button" icon="pi pi-trash"
                                          onstart="return confirm('¿Confirmas eliminar la compra?');" rendered="#{listaBodegaCompraMB.obtenerRoot()}"
                                          action="#{listaBodegaCompraMB.eliminarCompra(col.idcompra)}" update="@form"/>
                     </p:column>

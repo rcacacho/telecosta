@@ -13,7 +13,7 @@
 
     <ui:define name="content">
         <h:form id="frm_content">
-            <div align="center">
+            <div class="report-pf16" align="center">
                 <ui:define name="pageTitle">
                     <h1 style="margin: 0 0 0 0;">Reportes de Bodega</h1>            
                 </ui:define>
@@ -104,23 +104,23 @@
 
                 <p:panelGrid id="pgIngresoSave" columns="3"  styleClass="no-border" style="margin-top: 10px;" rendered="#{reporteInventarioMB.mostrarIngreso}">
                     <p:commandButton value="PDF" style="float: left;"
-                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                     styleClass="report-action" icon="pi pi-print"
                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                      immediate="true" process="@this" update="@form" ajax="false">
                         <p:fileDownload value="#{reporteInventarioMB.imprimirReporteIngresoPdf()}"/>
                     </p:commandButton>
                     <p:commandButton value="Excel" style="float: left;"
-                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                     styleClass="report-action" icon="pi pi-print"
                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                      immediate="true" process="@this" update="@form" ajax="false">
                         <p:fileDownload value="#{reporteInventarioMB.imprimirReporteIngresoExcel()}"/>
                     </p:commandButton>
                     <p:commandButton value="Limpiar" 
                                      action="#{reporteInventarioMB.limpiarCampos()}"
-                                     class="boton boton-imgtxt-16 b-gris4 icon-limpiar"
+                                     class="report-action"
                                      style="background-size: 20px 20px !important; float: right;
                                      background-position: 4px 1px !important;"
-                                     update="@form"  icon="ui-icon-refresh"
+                                     update="@form"  icon="pi pi-refresh"
                                      onstart="start();" oncomplete="stop();"/>
                 </p:panelGrid>
 
@@ -157,23 +157,23 @@
 
                 <p:panelGrid columns="3"  styleClass="no-border" style="margin-top: 10px;" rendered="#{reporteInventarioMB.mostrarSalida}">
                     <p:commandButton value="PDF" style="float: left;"
-                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                     styleClass="report-action" icon="pi pi-print"
                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                      immediate="true" process="@this" update="@form" ajax="false">
                         <p:fileDownload value="#{reporteCajaMB.reporteCaja()}"/>
                     </p:commandButton>
                     <p:commandButton value="Excel" style="float: left;"
-                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                     styleClass="report-action" icon="pi pi-print"
                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                      immediate="true" process="@this" update="@form" ajax="false">
                         <p:fileDownload value="#{reporteCompraMB.imprimirExcelCompra()}"/>
                     </p:commandButton>
                     <p:commandButton value="Limpiar" 
                                      action="#{reporteInventarioMB.limpiarCampos()}"
-                                     class="boton boton-imgtxt-16 b-gris4 icon-limpiar"
+                                     class="report-action"
                                      style="background-size: 20px 20px !important; float: right;
                                      background-position: 4px 1px !important;"
-                                     update="@form"  icon="ui-icon-refresh"
+                                     update="@form"  icon="pi pi-refresh"
                                      onstart="start();" oncomplete="stop();"/>
                 </p:panelGrid>
 
@@ -196,23 +196,23 @@
 
                 <p:panelGrid id="pgTraslado" columns="3"  styleClass="no-border" style="margin-top: 10px;" rendered="#{reporteInventarioMB.mostrarTraslado}">
                     <p:commandButton value="PDF" style="float: left;"
-                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                     styleClass="report-action" icon="pi pi-print"
                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                      immediate="true" process="@this" update="@form" ajax="false">
                         <p:fileDownload value="#{reporteCajaMB.reporteCaja()}"/>
                     </p:commandButton>
                     <p:commandButton value="Excel" style="float: left;"
-                                     styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                     styleClass="report-action" icon="pi pi-print"
                                      onclick="PrimeFaces.monitorDownload(start, stop);" 
                                      immediate="true" process="@this" update="@form" ajax="false">
                         <p:fileDownload value="#{reporteCompraMB.imprimirExcelCompra()}"/>
                     </p:commandButton>
                     <p:commandButton value="Limpiar" 
                                      action="#{reporteInventarioMB.limpiarCampos()}"
-                                     class="boton boton-imgtxt-16 b-gris4 icon-limpiar"
+                                     class="report-action"
                                      style="background-size: 20px 20px !important; float: right;
                                      background-position: 4px 1px !important;"
-                                     update="@form"  icon="ui-icon-refresh"
+                                     update="@form"  icon="pi pi-refresh"
                                      onstart="start();" oncomplete="stop();"/>
                 </p:panelGrid>
 
@@ -242,13 +242,13 @@
 
                     <p:panelGrid  columns="2"  styleClass="no-border" >
                         <p:commandButton value="PDF" style="float: left;"
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                         styleClass="report-action" icon="pi pi-print"
                                          onclick="PrimeFaces.monitorDownload(start, stop);" 
                                          immediate="true" process="@this" update="@form" ajax="false">
                             <p:fileDownload value="#{reporteInventarioMB.imprimirReporteGeneralPdf()}"/>
                         </p:commandButton>
                         <p:commandButton value="Excel" style="float: left;"
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                         styleClass="report-action" icon="pi pi-print"
                                          onclick="PrimeFaces.monitorDownload(start, stop);" 
                                          immediate="true" process="@this" update="@form" ajax="false">
                             <p:fileDownload value="#{reporteInventarioMB.imprimirReporteGeneralExcel()}"/>
@@ -283,13 +283,13 @@
 
                     <p:panelGrid  columns="2"  styleClass="no-border" >
                         <p:commandButton value="PDF" style="float: left;"
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                         styleClass="report-action" icon="pi pi-print"
                                          onclick="PrimeFaces.monitorDownload(start, stop);" 
                                          immediate="true" process="@this" update="@form" ajax="false">
                             <p:fileDownload value="#{reporteInventarioMB.imprimirReporteTecnicoPdf()}"/>
                         </p:commandButton>
                         <p:commandButton value="Excel" style="float: left;"
-                                         styleClass="button-16 b-greylight-16" icon="ui-icon-print"
+                                         styleClass="report-action" icon="pi pi-print"
                                          onclick="PrimeFaces.monitorDownload(start, stop);" 
                                          immediate="true" process="@this" update="@form" ajax="false">
                             <p:fileDownload value="#{reporteInventarioMB.imprimirReporteTecnicoExcel()}"/>
