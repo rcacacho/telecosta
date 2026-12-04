@@ -5,6 +5,7 @@ import jakarta.ejb.EJBContext;
 import jakarta.ejb.Singleton;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TemporalType;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import java.text.SimpleDateFormat;
@@ -16,7 +17,6 @@ import org.apache.logging.log4j.Logger;
 import tele.costa.nuevo.api.ejb.ComprasBeanLocal;
 import tele.costa.nuevo.api.entity.Compra;
 import tele.costa.nuevo.api.entity.Proveedor;
-
 
 /**
  *
@@ -51,7 +51,7 @@ public class ComprasBean implements ComprasBeanLocal {
 
     @Override
     public List<Compra> listCompra() {
-        List<Compra> lst = em.createQuery("SELECT qj FROM Compra qj where qj.activo = true and qj.idtipocompra.idtipocompra not in (60) order by qj.fechacreacion desc", Compra.class)
+        List<Compra> lst = em.createQuery("SELECT qj FROM Compra qj where qj.activo = true and qj.idtipocompra.idtipocompra not in (60) order by qj.fechacompra desc", Compra.class)
                 .getResultList();
 
         if (lst == null || lst.isEmpty()) {
@@ -180,22 +180,25 @@ public class ComprasBean implements ComprasBeanLocal {
         c.set(Calendar.HOUR_OF_DAY, 0);
         c.set(Calendar.MINUTE, 0);
         c.set(Calendar.SECOND, 0);
+        c.set(Calendar.MILLISECOND, 0);
         fechainicio = c.getTime();
 
         Calendar c1 = Calendar.getInstance();
         c1.setTime(fechafin);
-        c1.set(Calendar.HOUR_OF_DAY, 23);
-        c1.set(Calendar.MINUTE, 59);
-        c1.set(Calendar.SECOND, 59);
+        c1.set(Calendar.HOUR_OF_DAY, 0);
+        c1.set(Calendar.MINUTE, 0);
+        c1.set(Calendar.SECOND, 0);
+        c1.set(Calendar.MILLISECOND, 0);
+        c1.add(Calendar.DAY_OF_MONTH, 1);
         fechafin = c1.getTime();
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         sdf.format(fechainicio);
         sdf.format(fechafin);
 
-        List<Compra> lst = em.createQuery("SELECT pa FROM Compra pa WHERE pa.fechacompra >= :fechainicio and pa.fechacompra <= :fechafin and pa.activo = true and pa.idtipocompra.idtipocompra not in (60)", Compra.class)
-                .setParameter("fechainicio", fechainicio)
-                .setParameter("fechafin", fechafin)
+        List<Compra> lst = em.createQuery("SELECT pa FROM Compra pa WHERE pa.fechacompra >= :fechainicio and pa.fechacompra < :fechafin and pa.activo = true and pa.idtipocompra.idtipocompra not in (60)", Compra.class)
+                .setParameter("fechainicio", fechainicio, TemporalType.TIMESTAMP)
+                .setParameter("fechafin", fechafin, TemporalType.TIMESTAMP)
                 .getResultList();
 
         if (lst == null || lst.isEmpty()) {
@@ -418,7 +421,7 @@ public class ComprasBean implements ComprasBeanLocal {
 
     @Override
     public List<Compra> listCompraBodegaByFechaFin(Date fechaFin) {
-           if (fechaFin == null) {
+        if (fechaFin == null) {
             return null;
         }
 
@@ -444,7 +447,7 @@ public class ComprasBean implements ComprasBeanLocal {
 
     @Override
     public List<Compra> listCompraBodega() {
-             List<Compra> lst = em.createQuery("SELECT qj FROM Compra qj where qj.activo = true and qj.idtipocompra.idtipocompra in (60)", Compra.class)
+        List<Compra> lst = em.createQuery("SELECT qj FROM Compra qj where qj.activo = true and qj.idtipocompra.idtipocompra in (60)", Compra.class)
                 .getResultList();
 
         if (lst == null || lst.isEmpty()) {
