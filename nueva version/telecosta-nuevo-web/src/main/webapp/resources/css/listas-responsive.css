@@ -106,6 +106,14 @@
     color: var(--lista-accent) !important;
 }
 
+.lista-modern .lista-filter-actions {
+    align-items: center;
+    display: flex;
+    gap: .5rem;
+    position: relative;
+    top: -1.5rem;
+}
+
 .lista-modern .ui-datatable {
     margin: 1rem auto;
     max-width: 100%;

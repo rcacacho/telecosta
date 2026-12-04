@@ -85,8 +85,8 @@
                         <f:selectItems value="#{listaPagosMB.listMunicipio}"  var="mun" itemLabel="#{mun.municipio}" itemValue="#{mun.idmunicipio}"/>
                     </p:selectOneMenu>
 
-                    <p:panelGrid columns="2" styleClass="no-border">
-                        <p:commandButton value="Buscar"  
+                    <p:outputPanel layout="block" styleClass="lista-filter-actions">
+                        <p:commandButton value="Buscar"
                                          action="#{listaPagosMB.buscarPago()}" 
                                          styleClass="lista-search-button"
                                          id="btn_buscar" icon="pi pi-search"
@@ -98,7 +98,7 @@
                                          styleClass="ui-button-outlined lista-clear-button"
                                          update="@form" icon="pi pi-filter-slash"
                                          id="btn_limpiar"  onstart="start();" oncomplete="stop();"/>
-                    </p:panelGrid>
+                    </p:outputPanel>
                 </p:panelGrid>
 
                 <br/>
