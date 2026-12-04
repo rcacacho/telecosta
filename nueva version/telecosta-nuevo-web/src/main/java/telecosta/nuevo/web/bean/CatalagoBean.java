@@ -12,13 +12,22 @@ import tele.costa.nuevo.api.ejb.CatalogoBeanLocal;
 import tele.costa.nuevo.api.entity.Agencia;
 import tele.costa.nuevo.api.entity.Configuracionpago;
 import tele.costa.nuevo.api.entity.Departamento;
+import tele.costa.nuevo.api.entity.Estadocliente;
 import tele.costa.nuevo.api.entity.Formapago;
+import tele.costa.nuevo.api.entity.Insumos;
 import tele.costa.nuevo.api.entity.Municipio;
 import tele.costa.nuevo.api.entity.Proveedor;
+import tele.costa.nuevo.api.entity.Ruta;
+import tele.costa.nuevo.api.entity.Sector;
+import tele.costa.nuevo.api.entity.Sectorpago;
+import tele.costa.nuevo.api.entity.Seriefactura;
+import tele.costa.nuevo.api.entity.Tipoatencion;
+import tele.costa.nuevo.api.entity.Tipocarga;
 import tele.costa.nuevo.api.entity.Tipocompra;
 import tele.costa.nuevo.api.entity.Tipodocumentocompra;
 import tele.costa.nuevo.api.entity.Tipopago;
 import tele.costa.nuevo.api.entity.Usuario;
+import tele.costa.nuevo.api.entity.Usuariomunicipio;
 
 /**
  *
@@ -162,54 +171,54 @@ public class CatalagoBean implements CatalogoBeanLocal {
         return lst;
     }
 
-//    @Override
-//    public List<Sector> listSector() {
-//        List<Sector> lst = em.createQuery("SELECT qj FROM Sector qj where qj.activo = true", Sector.class)
-//                .getResultList();
-//
-//        if (lst == null || lst.isEmpty()) {
-//            return null;
-//        }
-//
-//        return lst;
-//    }
-//
-//    @Override
-//    public List<Ruta> listRuta() {
-//        List<Ruta> lst = em.createQuery("SELECT qj FROM Ruta qj where qj.activo = true", Ruta.class)
-//                .getResultList();
-//
-//        if (lst == null || lst.isEmpty()) {
-//            return null;
-//        }
-//
-//        return lst;
-//    }
-//
-//    @Override
-//    public List<Tipoatencion> listTipoAtencion() {
-//        List<Tipoatencion> lst = em.createQuery("SELECT qj FROM Tipoatencion qj where qj.activo = true and qj.idtipoatencion in (1,2,3)", Tipoatencion.class)
-//                .getResultList();
-//
-//        if (lst == null || lst.isEmpty()) {
-//            return null;
-//        }
-//
-//        return lst;
-//    }
-//
-//    @Override
-//    public List<Sectorpago> listSectorPagoByIdMunicipio(Integer idmunicipio) {
-//        List<Sectorpago> lst = em.createQuery("SELECT dep FROM Sectorpago dep WHERE dep.activo  = true and dep.idmunicipio.idmunicipio =:idmunicipio", Sectorpago.class)
-//                .setParameter("idmunicipio", idmunicipio)
-//                .getResultList();
-//
-//        if (lst == null || lst.isEmpty()) {
-//            return null;
-//        }
-//
-//        return lst;
-//    }
+    @Override
+    public List<Sector> listSector() {
+        List<Sector> lst = em.createQuery("SELECT qj FROM Sector qj where qj.activo = true", Sector.class)
+                .getResultList();
+
+        if (lst == null || lst.isEmpty()) {
+            return null;
+        }
+
+        return lst;
+    }
+
+    @Override
+    public List<Ruta> listRuta() {
+        List<Ruta> lst = em.createQuery("SELECT qj FROM Ruta qj where qj.activo = true", Ruta.class)
+                .getResultList();
+
+        if (lst == null || lst.isEmpty()) {
+            return null;
+        }
+
+        return lst;
+    }
+
+    @Override
+    public List<Tipoatencion> listTipoAtencion() {
+        List<Tipoatencion> lst = em.createQuery("SELECT qj FROM Tipoatencion qj where qj.activo = true and qj.idtipoatencion in (1,2,3)", Tipoatencion.class)
+                .getResultList();
+
+        if (lst == null || lst.isEmpty()) {
+            return null;
+        }
+
+        return lst;
+    }
+
+    @Override
+    public List<Sectorpago> listSectorPagoByIdMunicipio(Integer idmunicipio) {
+        List<Sectorpago> lst = em.createQuery("SELECT dep FROM Sectorpago dep WHERE dep.activo  = true and dep.idmunicipio.idmunicipio =:idmunicipio", Sectorpago.class)
+                .setParameter("idmunicipio", idmunicipio)
+                .getResultList();
+
+        if (lst == null || lst.isEmpty()) {
+            return null;
+        }
+
+        return lst;
+    }
 
     @Override
     public List<Municipio> listMunicipioBySanRafaelSanPableRodeo() {
@@ -263,44 +272,44 @@ public class CatalagoBean implements CatalogoBeanLocal {
 
         return lst;
     }
-//
-//    @Override
-//    public Tipocarga findTipoCarga(Integer idtipocarga) {
-//        List<Tipocarga> lst = em.createQuery("SELECT dep FROM Tipocarga dep WHERE dep.activo  = true and dep.idtipocarga =:idtipocarga ", Tipocarga.class)
-//                .setParameter("idtipocarga", idtipocarga)
-//                .getResultList();
-//
-//        if (lst == null || lst.isEmpty()) {
-//            return null;
-//        }
-//
-//        return lst.get(0);
-//    }
-//
-//    @Override
-//    public Estadocliente findEstadoCliente(Integer idestadocliente) {
-//        List<Estadocliente> lst = em.createQuery("SELECT dep FROM Estadocliente dep WHERE dep.activo  = true and dep.idestadocliente =:idestadocliente", Estadocliente.class)
-//                .setParameter("idestadocliente", idestadocliente)
-//                .getResultList();
-//
-//        if (lst == null || lst.isEmpty()) {
-//            return null;
-//        }
-//
-//        return lst.get(0);
-//    }
-//
-//    @Override
-//    public List<Insumos> listInsumos() {
-//        List<Insumos> lst = em.createQuery("SELECT qj FROM Insumos qj where qj.activo = true", Insumos.class)
-//                .getResultList();
-//
-//        if (lst == null || lst.isEmpty()) {
-//            return null;
-//        }
-//
-//        return lst;
-//    }
+
+    @Override
+    public Tipocarga findTipoCarga(Integer idtipocarga) {
+        List<Tipocarga> lst = em.createQuery("SELECT dep FROM Tipocarga dep WHERE dep.activo  = true and dep.idtipocarga =:idtipocarga ", Tipocarga.class)
+                .setParameter("idtipocarga", idtipocarga)
+                .getResultList();
+
+        if (lst == null || lst.isEmpty()) {
+            return null;
+        }
+
+        return lst.get(0);
+    }
+
+    @Override
+    public Estadocliente findEstadoCliente(Integer idestadocliente) {
+        List<Estadocliente> lst = em.createQuery("SELECT dep FROM Estadocliente dep WHERE dep.activo  = true and dep.idestadocliente =:idestadocliente", Estadocliente.class)
+                .setParameter("idestadocliente", idestadocliente)
+                .getResultList();
+
+        if (lst == null || lst.isEmpty()) {
+            return null;
+        }
+
+        return lst.get(0);
+    }
+
+    @Override
+    public List<Insumos> listInsumos() {
+        List<Insumos> lst = em.createQuery("SELECT qj FROM Insumos qj where qj.activo = true", Insumos.class)
+                .getResultList();
+
+        if (lst == null || lst.isEmpty()) {
+            return null;
+        }
+
+        return lst;
+    }
 
     @Override
     public Tipocompra findTipoCompra(Integer idtipocompra) {
@@ -340,18 +349,19 @@ public class CatalagoBean implements CatalogoBeanLocal {
         return lst.get(0);
     }
 
-//    @Override
-//    public List<Usuariomunicipio> listUsuarioMunicipio(Integer idusuario) {
-//        List<Usuariomunicipio> lst = em.createQuery("SELECT qj FROM Usuariomunicipio qj where qj.activo = true and qj.idusuario.idusuario =:idusuario", Usuariomunicipio.class)
-//                .setParameter("idusuario", idusuario)
-//                .getResultList();
-//
-//        if (lst == null || lst.isEmpty()) {
-//            return null;
-//        }
-//
-//        return lst;
-//    }
+    @Override
+    public List<Usuariomunicipio> listUsuarioMunicipio(Integer idusuario) {
+        List<Usuariomunicipio> lst = em.createQuery("SELECT qj FROM Usuariomunicipio qj where qj.activo = true and qj.idusuario.idusuario =:idusuario", Usuariomunicipio.class)
+                .setParameter("idusuario", idusuario)
+                .getResultList();
+
+        if (lst == null || lst.isEmpty()) {
+            return null;
+        }
+
+        return lst;
+    }
+    
     @Override
     public List<Municipio> listMunicipioByIdMunicipioByList(List<Integer> listIdmunicipio) {
         if (listIdmunicipio == null) {
@@ -369,29 +379,29 @@ public class CatalagoBean implements CatalogoBeanLocal {
         return lst;
     }
 
-//    @Override
-//    public List<Seriefactura> listSerieFactura() {
-//        List<Seriefactura> lst = em.createQuery("SELECT se FROM Seriefactura se where se.activo = true", Seriefactura.class)
-//                .getResultList();
-//
-//        if (lst == null || lst.isEmpty()) {
-//            return null;
-//        }
-//
-//        return lst;
-//    }
-//
-//    @Override
-//    public Tipoatencion findTipoAtencion(Integer idtipoatencion) {
-//        List<Tipoatencion> lst = em.createQuery("SELECT dep FROM Tipoatencion dep WHERE dep.activo  = true and dep.idtipoatencion =:idtipoatencion ", Tipoatencion.class)
-//                .setParameter("idtipoatencion", idtipoatencion)
-//                .getResultList();
-//
-//        if (lst == null || lst.isEmpty()) {
-//            return null;
-//        }
-//
-//        return lst.get(0);
-//    }
+    @Override
+    public List<Seriefactura> listSerieFactura() {
+        List<Seriefactura> lst = em.createQuery("SELECT se FROM Seriefactura se where se.activo = true", Seriefactura.class)
+                .getResultList();
+
+        if (lst == null || lst.isEmpty()) {
+            return null;
+        }
+
+        return lst;
+    }
+
+    @Override
+    public Tipoatencion findTipoAtencion(Integer idtipoatencion) {
+        List<Tipoatencion> lst = em.createQuery("SELECT dep FROM Tipoatencion dep WHERE dep.activo  = true and dep.idtipoatencion =:idtipoatencion ", Tipoatencion.class)
+                .setParameter("idtipoatencion", idtipoatencion)
+                .getResultList();
+
+        if (lst == null || lst.isEmpty()) {
+            return null;
+        }
+
+        return lst.get(0);
+    }
 
 }

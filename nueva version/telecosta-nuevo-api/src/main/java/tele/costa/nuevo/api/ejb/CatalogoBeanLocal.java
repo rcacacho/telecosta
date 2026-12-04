@@ -5,13 +5,22 @@ import java.util.List;
 import tele.costa.nuevo.api.entity.Agencia;
 import tele.costa.nuevo.api.entity.Configuracionpago;
 import tele.costa.nuevo.api.entity.Departamento;
+import tele.costa.nuevo.api.entity.Estadocliente;
 import tele.costa.nuevo.api.entity.Formapago;
+import tele.costa.nuevo.api.entity.Insumos;
 import tele.costa.nuevo.api.entity.Municipio;
 import tele.costa.nuevo.api.entity.Proveedor;
+import tele.costa.nuevo.api.entity.Ruta;
+import tele.costa.nuevo.api.entity.Sector;
+import tele.costa.nuevo.api.entity.Sectorpago;
+import tele.costa.nuevo.api.entity.Seriefactura;
+import tele.costa.nuevo.api.entity.Tipoatencion;
+import tele.costa.nuevo.api.entity.Tipocarga;
 import tele.costa.nuevo.api.entity.Tipocompra;
 import tele.costa.nuevo.api.entity.Tipodocumentocompra;
 import tele.costa.nuevo.api.entity.Tipopago;
 import tele.costa.nuevo.api.entity.Usuario;
+import tele.costa.nuevo.api.entity.Usuariomunicipio;
 
 
 /**
@@ -41,13 +50,13 @@ public interface CatalogoBeanLocal {
 
     List<Usuario> listaUsuarios();
 
-    //List<Sector> listSector();
+    List<Sector> listSector();
 
-    //List<Ruta> listRuta();
+    List<Ruta> listRuta();
 
-    //List<Tipoatencion> listTipoAtencion();
+    List<Tipoatencion> listTipoAtencion();
 
-    //List<Sectorpago> listSectorPagoByIdMunicipio(Integer idmunicipio);
+    List<Sectorpago> listSectorPagoByIdMunicipio(Integer idmunicipio);
 
     List<Municipio> listMunicipioBySanRafaelSanPableRodeo();
 
@@ -57,11 +66,11 @@ public interface CatalogoBeanLocal {
 
     List<Agencia> listAgencias();
 
-   // Tipocarga findTipoCarga(Integer idtipocarga);
+    Tipocarga findTipoCarga(Integer idtipocarga);
 
-   // Estadocliente findEstadoCliente(Integer idestadocliente);
+    Estadocliente findEstadoCliente(Integer idestadocliente);
 
-   // List<Insumos> listInsumos();
+    List<Insumos> listInsumos();
 
     Tipocompra findTipoCompra(Integer idtipocompra);
 
@@ -69,12 +78,12 @@ public interface CatalogoBeanLocal {
 
     Formapago findFormaPago(Integer idformapago);
 
-    //List<Usuariomunicipio> listUsuarioMunicipio(Integer idusuario);
+    List<Usuariomunicipio> listUsuarioMunicipio(Integer idusuario);
 
     List<Municipio> listMunicipioByIdMunicipioByList(List<Integer> listIdmunicipio);
 
-   // List<Seriefactura> listSerieFactura();
+    List<Seriefactura> listSerieFactura();
 
-    //Tipoatencion findTipoAtencion(Integer idtipoatencion);
+    Tipoatencion findTipoAtencion(Integer idtipoatencion);
 
 }
