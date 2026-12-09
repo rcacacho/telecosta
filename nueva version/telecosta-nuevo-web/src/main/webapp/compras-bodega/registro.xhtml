@@ -1,170 +1,233 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
-                template="/templates/template.xhtml"
-                xmlns:ui="http://java.sun.com/jsf/facelets"                
+                xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:f="http://java.sun.com/jsf/core"
-                xmlns:h="http://java.sun.com/jsf/html"    
-                xmlns:p="http://primefaces.org/ui">
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template.xhtml">
 
     <ui:define name="pageTitle">
         Registro de Compra
     </ui:define>
 
     <ui:define name="content">
-        <h:form id="frm_content" styleClass="registration-pf16">
-            <p:growl  showDetail="false" showSummary="true"/>
-            <div align="center">
-                <p:panelGrid id="pgCompra" styleClass="no-border" style="width: 100%; margin-top: 1%; margin-left: 25px;"  >
-                    <p:row>
-                        <p:column >
-                            <p:outputLabel value="Proveedor:" styleClass="colorTitulo" style="font-weight: bold;" />
-                        </p:column>
-                        <p:column >
-                            <p:outputLabel value="Fecha compra:" styleClass="colorTitulo" style="font-weight: bold;" />
-                        </p:column>
-                    </p:row>
-                    <p:row>
-                        <p:column>
-                            <p:selectOneMenu id="prov" value="#{registroBodegaCompraMB.compra.idproveedor}" style="width: 50%" 
-                                             converter="entityConverter" filter="true" filterMatchMode="contains"
-                                             required="true" requiredMessage="Debes selecciona un proveedor" >
-                                <p:ajax event="itemSelect"/>
-                                <f:selectItem itemLabel="(selecciona un proveedor)" itemValue="" noSelectionOption="true" />
-                                <f:selectItems value="#{registroBodegaCompraMB.listProveedor}"  var="prove" itemLabel="#{prove.nombre}" itemValue="#{prove}"/>
-                            </p:selectOneMenu>
-                            <p:commandButton value="Agregar" action="#{registroBodegaCompraMB.cargarDialog()}" icon="pi pi-plus"
-                                             style=" margin-left: 5px; "  update="dlgProveedor" process="@this"/>
-                        </p:column>
-                        <p:column  >
-                            <p:calendar id="cal_fechaFin" placeholder="(elige una fecha)" locale="es" timeZone="America/Guatemala" pattern="dd/MM/yyyy" mask ="true"                          
-                                        value="#{registroBodegaCompraMB.compra.fechacompra}" navigator="true">  
-                                <p:ajax event="dateSelect" process="@this" />
-                            </p:calendar>
-                        </p:column>    
-                    </p:row>
-                    <p:row>
-                        <p:column >
-                            <p:outputLabel value="No. Documento:" styleClass="colorTitulo" style="font-weight: bold;" />
-                        </p:column>
-                        <p:column >
-                            <p:outputLabel value="Serie:" styleClass="colorTitulo" style="font-weight: bold;" />
-                        </p:column>
-                    </p:row>
-                    <p:row>
-                        <p:column>
-                            <p:inputText value="#{registroBodegaCompraMB.compra.nodocumento}" size="30" style="font-size: 16px!important;"
-                                         required="true" requiredMessage="Debes ingresar un numero de documento">
-                                <p:ajax event="blur" process="@this"/>
-                            </p:inputText> 
-                        </p:column>
-                        <p:column  >
-                            <p:inputText value="#{registroBodegaCompraMB.compra.serie}" size="30" style="font-size: 16px!important;"
-                                         required="true" requiredMessage="Debes ingresar una serie">
-                                <p:ajax event="blur" process="@this"/>
-                            </p:inputText> 
-                        </p:column>   
-                    </p:row>
+        <h:outputStylesheet library="css" name="compras-registro.css"/>
 
-                    <p:row>
-                        <p:column >
-                            <p:outputLabel value="Cantidad:" styleClass="colorTitulo" style="font-weight: bold;" />
-                        </p:column>
-                        <p:column >
-                            <p:outputLabel value="Precio unitario:" styleClass="colorTitulo" style="font-weight: bold; " />
-                        </p:column>
-                    </p:row>
-                    <p:row>
-                        <p:column>
-                            <p:inputText value="#{registroBodegaCompraMB.compra.cantidad}" size="24" style="font-size: 16px!important;"
-                                         required="true" requiredMessage="Debes ingresar un numero de documento">
-                                <p:ajax event="blur" process="@this"/>
-                            </p:inputText> 
-                        </p:column>
-                        <p:column>
-                            <p:inputText value="#{registroBodegaCompraMB.compra.montocompra}" size="24" style="font-size: 16px!important;"
-                                         required="true" requiredMessage="Debes ingresar un numero de documento">
-                                <p:ajax event="blur" update="lblTotal" process="@this" listener="#{registroBodegaCompraMB.cargarTotal()}"/>
-                            </p:inputText> 
-                        </p:column>
-                    </p:row>
-                    <p:row>
-                        <p:column >
-                            <p:outputLabel value="Total:" styleClass="colorTitulo" style="font-weight: bold;" />
-                        </p:column>
-                    </p:row>
-                    <p:row>
-                        <p:column >
-                            <p:outputLabel id="lblTotal" value="#{registroBodegaCompraMB.compra.total}" style="font-size: 16px!important;" />
-                        </p:column>
-                    </p:row>
-                </p:panelGrid>
+        <h:form id="frm_content">
+            <p:growl id="messages" showDetail="false" showSummary="true"/>
 
-                <p:panelGrid id="pg_obs"  styleClass="no-border" style="width: 100%; margin-top: 1%; margin-left: 25px;"  >
-                    <p:row>
-                        <p:column colspan="3">
-                            <p:outputLabel value="Descripción:" styleClass="colorTitulo" style="font-weight: bold;" />
-                        </p:column>
-                    </p:row>
-                    <p:row>
-                        <p:column colspan="3">
-                            <p:inputTextarea rows="3" cols="125" value="#{registroBodegaCompraMB.compra.descripcion}" counter="display" maxlength="2000" 
-                                             counterTemplate="{0} caracteres pendientes." autoResize="false"
-                                             required="true" requiredMessage="Debes ingresar una descripción">
-                                <p:ajax event="blur" process="@this" />
+            <main class="compra-registration-page">
+                <header class="compra-registration-heading">
+                    <div>
+                        <span class="compra-registration-eyebrow">GESTIÓN DE COMPRAS</span>
+                        <h1>Registro de compra de bodega</h1>
+                        <p>Completa la información del documento para registrar la compra.</p>
+                    </div>
+                    <span class="compra-registration-heading-icon pi pi-file-plus" aria-hidden="true"></span>
+                </header>
+
+                <p:outputPanel id="pgCompra" layout="block" styleClass="compra-registration-card">
+                    <div class="compra-registration-section-heading">
+                        <span class="pi pi-shopping-bag" aria-hidden="true"></span>
+                        <div>
+                            <h2>Información de la compra</h2>
+                            <p>Los campos marcados son obligatorios.</p>
+                        </div>
+                    </div>
+
+                    <div class="compra-registration-grid">
+                        <div class="compra-registration-field">
+                            <p:outputLabel for="prov" value="Proveedor"/>
+                            <div class="compra-registration-provider">
+                                <p:selectOneMenu id="prov"
+                                                 value="#{registroBodegaCompraMB.compra.idproveedor}"
+                                                 converter="entityConverter"
+                                                 filter="true"
+                                                 filterMatchMode="contains"
+                                                 required="true"
+                                                 requiredMessage="Debes selecciona un proveedor">
+                                    <p:ajax event="itemSelect"/>
+                                    <f:selectItem itemLabel="(selecciona un proveedor)" itemValue=""
+                                                  noSelectionOption="true"/>
+                                    <f:selectItems value="#{registroBodegaCompraMB.listProveedor}"
+                                                   var="prove"
+                                                   itemLabel="#{prove.nombre}"
+                                                   itemValue="#{prove}"/>
+                                </p:selectOneMenu>
+                                <p:commandButton value=""
+                                                 title="Agregar proveedor"
+                                                 icon="pi pi-plus"
+                                                 action="#{registroBodegaCompraMB.cargarDialog()}"
+                                                 update="dlgProveedor"
+                                                 process="@this"
+                                                 styleClass="ui-button-outlined compra-registration-add"/>
+                            </div>
+                        </div>
+
+                        <div class="compra-registration-field">
+                            <p:outputLabel for="cal_fechaFin" value="Fecha de compra"/>
+                            <p:datePicker id="cal_fechaFin"
+                                          value="#{registroBodegaCompraMB.compra.fechacompra}"
+                                          locale="es"
+                                          timeZone="America/Guatemala"
+                                          pattern="dd/MM/yyyy"
+                                          placeholder="Selecciona una fecha"
+                                          showIcon="true"
+                                          monthNavigator="true"
+                                          yearNavigator="true"
+                                          yearRange="c-10:c+2">
+                                <p:ajax event="dateSelect" process="@this"/>
+                            </p:datePicker>
+                        </div>
+
+                        <div class="compra-registration-field">
+                            <p:outputLabel for="nodocumento" value="No. de documento"/>
+                            <p:inputText id="nodocumento"
+                                         value="#{registroBodegaCompraMB.compra.nodocumento}"
+                                         required="true"
+                                         requiredMessage="Debes ingresar un numero de documento">
+                                <p:ajax event="blur" process="@this"/>
+                            </p:inputText>
+                        </div>
+
+                        <div class="compra-registration-field">
+                            <p:outputLabel for="serie" value="Serie"/>
+                            <p:inputText id="serie"
+                                         value="#{registroBodegaCompraMB.compra.serie}"
+                                         required="true"
+                                         requiredMessage="Debes ingresar una serie">
+                                <p:ajax event="blur" process="@this"/>
+                            </p:inputText>
+                        </div>
+
+                        <div class="compra-registration-field">
+                            <p:outputLabel for="cantidad" value="Cantidad"/>
+                            <p:inputText id="cantidad"
+                                         value="#{registroBodegaCompraMB.compra.cantidad}"
+                                         required="true"
+                                         requiredMessage="Debes ingresar un numero de documento">
+                                <p:ajax event="blur" process="@this"/>
+                            </p:inputText>
+                        </div>
+
+                        <div class="compra-registration-field">
+                            <p:outputLabel for="montocompra" value="Precio unitario"/>
+                            <p:inputText id="montocompra"
+                                         value="#{registroBodegaCompraMB.compra.montocompra}"
+                                         required="true"
+                                         requiredMessage="Debes ingresar un numero de documento">
+                                <p:ajax event="blur"
+                                        update="lblTotal"
+                                        process="@this"
+                                        listener="#{registroBodegaCompraMB.cargarTotal()}"/>
+                            </p:inputText>
+                        </div>
+
+                        <div class="compra-registration-field">
+                            <p:outputLabel value="Total"/>
+                            <h:outputText id="lblTotal"
+                                          value="#{registroBodegaCompraMB.compra.total}"
+                                          styleClass="compra-registration-total"/>
+                        </div>
+
+                        <div class="compra-registration-field compra-registration-description">
+                            <p:outputLabel for="descripcion" value="Descripción"/>
+                            <p:inputTextarea id="descripcion"
+                                             value="#{registroBodegaCompraMB.compra.descripcion}"
+                                             rows="4"
+                                             maxlength="2000"
+                                             counter="display"
+                                             counterTemplate="{0} caracteres pendientes."
+                                             autoResize="false"
+                                             required="true"
+                                             requiredMessage="Debes ingresar una descripción">
+                                <p:ajax event="blur" process="@this"/>
                             </p:inputTextarea>
-                            <h:outputText id="display" style="margin-left: 550px;" /> 
-                        </p:column>
-                    </p:row>
+                            <h:outputText id="display" styleClass="compra-registration-counter"/>
+                        </div>
 
-                    <p:row>
-                        <p:column colspan="3">
-                            <p:outputLabel value="Observación:" styleClass="colorTitulo" style="font-weight: bold;" />
-                        </p:column>
-                    </p:row>
-                    <p:row>
-                        <p:column colspan="3">
-                            <p:inputTextarea rows="3" cols="125" value="#{registroBodegaCompraMB.compra.observacion}" counter="display2" maxlength="2000" 
-                                             counterTemplate="{0} caracteres pendientes." autoResize="false"
-                                             required="true" requiredMessage="Debes ingresar una Observación">
-                                <p:ajax event="blur" process="@this" />
+                        <div class="compra-registration-field compra-registration-description">
+                            <p:outputLabel for="observacion" value="Observación"/>
+                            <p:inputTextarea id="observacion"
+                                             value="#{registroBodegaCompraMB.compra.observacion}"
+                                             rows="4"
+                                             maxlength="2000"
+                                             counter="display2"
+                                             counterTemplate="{0} caracteres pendientes."
+                                             autoResize="false"
+                                             required="true"
+                                             requiredMessage="Debes ingresar una Observación">
+                                <p:ajax event="blur" process="@this"/>
                             </p:inputTextarea>
-                            <h:outputText id="display2" style="margin-left: 550px;" /> 
-                        </p:column>
-                    </p:row>
-                </p:panelGrid>
+                            <h:outputText id="display2" styleClass="compra-registration-counter"/>
+                        </div>
+                    </div>
 
-                <p:panelGrid id="pg_cliente"  styleClass="no-border" style="width: 100%; margin-top: 1%; margin-left: 25px;"  >
-                    <p:outputPanel  style="margin-top: 4%; margin-bottom: 20px; margin-right: 6%; margin-left: 14%;  font-size: 14px;"  >
-                        <p:commandButton value="Guardar" action="#{registroBodegaCompraMB.saveCompra()}" icon="pi pi-save" process="@this"
-                                         style=" margin-left: 5px; " onstart="return confirm('¿Confirmas guardar la compra?');" update="@form"/>
-                        <p:commandButton value="Cancelar" process="@this" action="#{registroBodegaCompraMB.regresar()}" icon="pi pi-times" style="margin-left: 12px; " update="@form"/>
+                    <div class="compra-registration-actions">
+                        <p:commandButton value="Cancelar"
+                                         icon="pi pi-times"
+                                         process="@this"
+                                         action="#{registroBodegaCompraMB.regresar()}"
+                                         update="@form"
+                                         styleClass="ui-button-outlined compra-registration-cancel"/>
+                        <p:commandButton value="Guardar compra"
+                                         icon="pi pi-save"
+                                         action="#{registroBodegaCompraMB.saveCompra()}"
+                                         process="@this"
+                                         update="@form"
+                                         styleClass="compra-registration-save"
+                                         onstart="return confirm('¿Confirmas guardar la compra?');"/>
+                    </div>
+                </p:outputPanel>
+
+                <p:dialog header="Agregar proveedor"
+                          widgetVar="dlgProveedor"
+                          id="dlgProveedor"
+                          onShow="stop()"
+                          onHide="stop()"
+                          modal="true"
+                          position="top"
+                          resizable="false"
+                          width="450"
+                          styleClass="compra-provider-dialog">
+                    <p:outputPanel id="pgProve" layout="block" styleClass="compra-provider-form">
+                        <div class="compra-registration-field">
+                            <p:outputLabel for="nitProveedor" value="NIT"/>
+                            <p:inputText id="nitProveedor"
+                                         value="#{registroBodegaCompraMB.proveedor.nit}"
+                                         required="true"
+                                         requiredMessage="Debes ingresar un nit">
+                                <p:ajax event="blur" process="@this"/>
+                            </p:inputText>
+                        </div>
+                        <div class="compra-registration-field">
+                            <p:outputLabel for="nombreProveedor" value="Nombre"/>
+                            <p:inputText id="nombreProveedor"
+                                         value="#{registroBodegaCompraMB.proveedor.nombre}"
+                                         required="true"
+                                         requiredMessage="Debes ingresar un nombre">
+                                <p:ajax event="blur" process="@this"/>
+                            </p:inputText>
+                        </div>
+                        <div class="compra-provider-actions">
+                            <p:commandButton value="Cancelar"
+                                             icon="pi pi-times"
+                                             process="@this"
+                                             action="#{registroBodegaCompraMB.cerrarDialog()}"
+                                             update="@form"
+                                             styleClass="ui-button-outlined compra-registration-cancel"/>
+                            <p:commandButton value="Guardar proveedor"
+                                             icon="pi pi-save"
+                                             action="#{registroBodegaCompraMB.saveProveedor()}"
+                                             process="pgProve"
+                                             update="@form"
+                                             styleClass="compra-registration-save"
+                                             onstart="return confirm('¿Confirmas guardar al proveedor?');"/>
+                        </div>
                     </p:outputPanel>
-                </p:panelGrid>
-            </div>
-
-            <p:dialog header="Registro Proveedor" widgetVar="dlgProveedor" id="dlgProveedor" 
-                      onShow="stop();"  onHide="stop();" modal="true" position="top" resizable="false" width="450px">
-                <p:panelGrid id="pgProve" columns="1" styleClass="no-border" style="width: 100%;"  >
-                    <p:outputLabel value="Nit:" styleClass="colorTitulo" style="font-weight: bold;" />
-                    <p:inputText value="#{registroBodegaCompraMB.proveedor.nit}" size="50" style="font-size: 16px!important;"
-                                 required="true" requiredMessage="Debes ingresar un nit">
-                        <p:ajax event="blur" process="@this"/>
-                    </p:inputText>
-
-                    <p:outputLabel value="Nombre:" styleClass="colorTitulo" style="font-weight: bold;" />
-                    <p:inputText value="#{registroBodegaCompraMB.proveedor.nombre}" size="50" style="font-size: 16px!important;"
-                                 required="true" requiredMessage="Debes ingresar un nombre">
-                        <p:ajax event="blur" process="@this"/>
-                    </p:inputText>
-
-                    <p:outputPanel  style="margin-top: 4%; margin-bottom: 20px; margin-right: 6%; margin-left: 34%;  font-size: 14px;"  >
-                        <p:commandButton value="Guardar" action="#{registroBodegaCompraMB.saveProveedor()}" icon="pi pi-save" process="pgProve"
-                                         style=" margin-left: 5px; " onstart="return confirm('¿Confirmas guardar al proveedor?');" update="@form"/>
-                        <p:commandButton value="Cancelar" process="@this" action="#{registroBodegaCompraMB.cerrarDialog()}" icon="pi pi-times" style="margin-left: 12px; " update="@form"/>
-                    </p:outputPanel>
-                </p:panelGrid>
-            </p:dialog>
+                </p:dialog>
+            </main>
         </h:form>
     </ui:define>
 </ui:composition>

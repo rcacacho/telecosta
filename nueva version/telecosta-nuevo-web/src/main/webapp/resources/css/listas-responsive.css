@@ -106,6 +106,41 @@
     color: var(--lista-accent) !important;
 }
 
+.lista-modern .compras-bodega-filters {
+    display: grid;
+    gap: .75rem 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: .75rem 0 .75rem auto;
+    max-width: 900px;
+    width: 100%;
+}
+
+.lista-modern .compras-bodega-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    min-width: 0;
+}
+
+.lista-modern .compras-bodega-filter-field .ui-calendar {
+    display: flex;
+    width: 100%;
+}
+
+.lista-modern .compras-bodega-filter-field .ui-calendar input {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+}
+
+.lista-modern .compras-bodega-filter-actions {
+    display: flex;
+    gap: .5rem;
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+}
+
 .lista-modern .lista-filter-actions {
     align-items: center;
     display: flex;
@@ -190,5 +225,13 @@
 
     .lista-modern .ui-panelgrid .ui-button {
         justify-content: center;
+    }
+
+    .lista-modern .compras-bodega-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lista-modern .compras-bodega-filter-actions {
+        flex-wrap: wrap;
     }
 }

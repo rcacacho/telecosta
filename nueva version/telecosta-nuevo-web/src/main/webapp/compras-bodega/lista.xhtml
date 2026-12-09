@@ -20,35 +20,36 @@
                     <h1 style="margin: 0 0 0 0;">Consulta de Compras</h1>            
                 </ui:define>
 
-                <p:panelGrid columns="2"  styleClass="no-border" style="margin-top: 10px;">
-                    <p:outputLabel value="Fecha Inicio:"  styleClass="field-label" style="font-weight: bold;"  />
-                    <p:outputLabel value="Fecha Fin:"  styleClass="field-label" style="font-weight: bold;"  />
-
-                    <p:datePicker id="cal_fechaInicio" placeholder="(elige una fecha)" locale="es"
-                                  timeZone="America/Guatemala" pattern="dd/MM/yyyy" showIcon="true"
-                                  monthNavigator="true" yearNavigator="true" yearRange="c-10:c+2"
-                                  value="#{listaBodegaCompraMB.fechaInicio}"/>
-
-                    <p:datePicker id="cal_fechaFin" placeholder="(elige una fecha)" locale="es"
-                                  timeZone="America/Guatemala" pattern="dd/MM/yyyy" showIcon="true"
-                                  monthNavigator="true" yearNavigator="true" yearRange="c-10:c+2"
-                                  value="#{listaBodegaCompraMB.fechaFin}"/>
-
-                    <p:panelGrid columns="2" styleClass="no-border">
-                        <p:commandButton value="Buscar"  
-                                         action="#{listaBodegaCompraMB.buscarCompra()}" 
+                <section class="compras-bodega-filters" aria-label="Filtros de búsqueda">
+                    <div class="compras-bodega-filter-field">
+                        <p:outputLabel for="cal_fechaInicio" value="Fecha Inicio:" styleClass="field-label"/>
+                        <p:datePicker id="cal_fechaInicio" placeholder="(elige una fecha)" locale="es"
+                                      timeZone="America/Guatemala" pattern="dd/MM/yyyy" showIcon="true"
+                                      monthNavigator="true" yearNavigator="true" yearRange="c-10:c+2"
+                                      value="#{listaBodegaCompraMB.fechaInicio}"/>
+                    </div>
+                    <div class="compras-bodega-filter-field">
+                        <p:outputLabel for="cal_fechaFin" value="Fecha Fin:" styleClass="field-label"/>
+                        <p:datePicker id="cal_fechaFin" placeholder="(elige una fecha)" locale="es"
+                                      timeZone="America/Guatemala" pattern="dd/MM/yyyy" showIcon="true"
+                                      monthNavigator="true" yearNavigator="true" yearRange="c-10:c+2"
+                                      value="#{listaBodegaCompraMB.fechaFin}"/>
+                    </div>
+                    <div class="compras-bodega-filter-actions">
+                        <p:commandButton value="Buscar"
+                                         action="#{listaBodegaCompraMB.buscarCompra()}"
                                          styleClass="lista-search-button"
                                          id="btn_buscar" icon="pi pi-search"
                                          update="frm_content"
                                          onstart="start();" oncomplete="stop();"/>
 
-                        <p:commandButton value="Limpiar" 
+                        <p:commandButton value="Limpiar"
                                          action="#{listaBodegaCompraMB.limpiarCampos()}"
                                          styleClass="ui-button-outlined lista-clear-button"
                                          update="@form" icon="pi pi-filter-slash"
-                                         id="btn_limpiar"  onstart="start();" oncomplete="stop();"/>
-                    </p:panelGrid>
-                </p:panelGrid>
+                                         id="btn_limpiar" onstart="start();" oncomplete="stop();"/>
+                    </div>
+                </section>
 
                 <br/>
 

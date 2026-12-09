@@ -123,15 +123,24 @@
     display: inline-flex;
 }
 
-.compra-registration-field .ui-datepicker {
+.compra-registration-field .ui-datepicker,
+.compra-registration-field .ui-calendar {
     display: flex;
     width: 100%;
 }
 
-.compra-registration-field .ui-datepicker input {
+.compra-registration-field .ui-datepicker input,
+.compra-registration-field .ui-calendar input {
     flex: 1;
     min-width: 0;
     width: 100%;
+}
+
+.compra-registration-total {
+    color: var(--registro-ink);
+    font-size: 1rem;
+    font-weight: 700;
+    min-height: 2.75rem;
 }
 
 .compra-registration-provider {
