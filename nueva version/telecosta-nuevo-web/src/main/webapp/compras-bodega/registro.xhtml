@@ -42,6 +42,7 @@
                             <div class="compra-registration-provider">
                                 <p:selectOneMenu id="prov"
                                                  value="#{registroBodegaCompraMB.compra.idproveedor}"
+                                                 style="flex: 0 0 calc(100% - 3.25rem); width: calc(100% - 3.25rem) !important; min-width: 0;"
                                                  converter="entityConverter"
                                                  filter="true"
                                                  filterMatchMode="contains"
@@ -61,6 +62,7 @@
                                                  action="#{registroBodegaCompraMB.cargarDialog()}"
                                                  update="dlgProveedor"
                                                  process="@this"
+                                                 style="flex: 0 0 2.75rem; width: 2.75rem; min-width: 2.75rem;"
                                                  styleClass="ui-button-outlined compra-registration-add"/>
                             </div>
                         </div>
