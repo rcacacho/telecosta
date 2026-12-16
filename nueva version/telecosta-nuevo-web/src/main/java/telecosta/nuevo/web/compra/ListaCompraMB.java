@@ -20,7 +20,6 @@ import tele.costa.nuevo.api.entity.Tipodocumentocompra;
 import telecosta.nuevo.web.utils.JsfUtil;
 import telecosta.nuevo.web.utils.SesionUsuarioMB;
 
-
 /**
  *
  * @author elfo_
@@ -44,7 +43,10 @@ public class ListaCompraMB implements Serializable {
     private Integer idTipoCompra;
 
     @PostConstruct
-    void cargarDatos() {
+    public void cargarDatos() {
+        if (compraBean == null || catalogoBean == null) {
+            throw new IllegalStateException("EJBs no inyectados: compraBean=" + compraBean + ", catalogoBean=" + catalogoBean);
+        }
         listCompra = compraBean.listCompra();
         listTipoCompra = catalogoBean.listTipoCompra();
         listTipoDocumento = catalogoBean.listTipoDocumento();
